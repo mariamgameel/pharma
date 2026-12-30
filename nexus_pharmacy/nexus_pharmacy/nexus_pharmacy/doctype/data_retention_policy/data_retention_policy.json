@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "autoname": "format:{country_pack}-{record_type}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "country_pack",
+  "record_type",
+  "retention_years",
+  "auto_anonymize_enabled",
+  "legal_basis_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "country_pack",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Country Pack",
+   "options": "Egypt\nSaudi Arabia\nGermany",
+   "reqd": 1
+  },
+  {
+   "fieldname": "record_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Record Type",
+   "options": "Customer PII\nTax Document\nPrescription\nControlled Drug Register\nAudit Log",
+   "reqd": 1
+  },
+  {
+   "default": "5",
+   "fieldname": "retention_years",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Retention Period (Years)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_anonymize_enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Auto-Anonymize After Retention Period"
+  },
+  {
+   "fieldname": "legal_basis_note",
+   "fieldtype": "Small Text",
+   "label": "Legal Basis / Regulator Reference"
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Data Retention Policy",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1}
+ ],
+ "sort_field": "country_pack",
+ "sort_order": "ASC"
+}

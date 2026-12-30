@@ -1,0 +1,380 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"np_hdr_ops\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Nexus Pharmacy</b></span>\",\"col\":12}},{\"id\":\"np_sc_dash\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pharmacy Dashboard\",\"col\":3}},{\"id\":\"np_sc_reorder\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Reorder Suggestions\",\"col\":3}},{\"id\":\"np_sc_acct\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Accounting Export\",\"col\":3}},{\"id\":\"np_sc_cmq\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Compliance Queue\",\"col\":3}},{\"id\":\"np_card_disp\",\"type\":\"card\",\"data\":{\"card_name\":\"Dispensing & Clinical\",\"col\":4}},{\"id\":\"np_card_stock\",\"type\":\"card\",\"data\":{\"card_name\":\"Stock & Cold Chain\",\"col\":4}},{\"id\":\"np_card_ins\",\"type\":\"card\",\"data\":{\"card_name\":\"Insurance & Compliance\",\"col\":4}},{\"id\":\"np_card_priv\",\"type\":\"card\",\"data\":{\"card_name\":\"Privacy & Audit\",\"col\":4}},{\"id\":\"np_card_rep\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"np_card_pos\",\"type\":\"card\",\"data\":{\"card_name\":\"POS & Catalog\",\"col\":4}}]",
+ "creation": "2026-12-30 11:20:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "healthcare",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Nexus Pharmacy",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dispensing & Clinical",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Prescription",
+   "link_count": 0,
+   "link_to": "Prescription",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Controlled Drug Register Entry",
+   "link_count": 0,
+   "link_to": "Controlled Drug Register Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer Chronic Profile",
+   "link_count": 0,
+   "link_to": "Customer Chronic Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery Order",
+   "link_count": 0,
+   "link_to": "Delivery Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock & Cold Chain",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cold Chain Temperature Log",
+   "link_count": 0,
+   "link_to": "Cold Chain Temperature Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reorder Suggestions",
+   "link_count": 0,
+   "link_to": "reorder-suggestions",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Entry",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insurance & Compliance",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insurance Contract",
+   "link_count": 0,
+   "link_to": "Insurance Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insurance Claim",
+   "link_count": 0,
+   "link_to": "Insurance Claim",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Compliance Message Queue",
+   "link_count": 0,
+   "link_to": "Compliance Message Queue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Privacy & Audit",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer Consent",
+   "link_count": 0,
+   "link_to": "Customer Consent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Privacy Breach Incident",
+   "link_count": 0,
+   "link_to": "Privacy Breach Incident",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pharmacy Audit Log",
+   "link_count": 0,
+   "link_to": "Pharmacy Audit Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Batch Profit Report",
+   "link_count": 0,
+   "link_to": "Batch Profit Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Egypt VAT Summary",
+   "link_count": 0,
+   "link_to": "Egypt VAT Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Saudi VAT Summary",
+   "link_count": 0,
+   "link_to": "Saudi VAT Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Germany VAT Summary",
+   "link_count": 0,
+   "link_to": "Germany VAT Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Expiry Dashboard",
+   "link_count": 0,
+   "link_to": "Expiry Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Shift Cash Summary",
+   "link_count": 0,
+   "link_to": "Shift Cash Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Slow Movers Dead Stock",
+   "link_count": 0,
+   "link_to": "Slow Movers Dead Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Regulated Price Mismatches",
+   "link_count": 0,
+   "link_to": "Regulated Price Mismatches",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "POS & Catalog",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Drug Ingredient",
+   "link_count": 0,
+   "link_to": "Drug Ingredient",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Drug Price History",
+   "link_count": 0,
+   "link_to": "Drug Price History",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Price Update Import Batch",
+   "link_count": 0,
+   "link_to": "Price Update Import Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "POS Device Registry",
+   "link_count": 0,
+   "link_to": "POS Device Registry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "POS Sync Exception",
+   "link_count": 0,
+   "link_to": "POS Sync Exception",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-30 11:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nexus Pharmacy",
+ "name": "Nexus Pharmacy",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "Pharmacy Dashboard",
+   "link_to": "pharmacy-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "label": "Reorder Suggestions",
+   "link_to": "reorder-suggestions",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "label": "Accounting Export",
+   "link_to": "accounting-export",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "label": "Compliance Queue",
+   "link_to": "Compliance Message Queue",
+   "type": "DocType"
+  }
+ ],
+ "title": "Nexus Pharmacy"
+}

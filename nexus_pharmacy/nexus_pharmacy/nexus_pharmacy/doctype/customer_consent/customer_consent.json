@@ -1,0 +1,25 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["customer", "purpose", "status", "channel", "language", "wording_version", "recorded_at"],
+ "fields": [
+  {"fieldname": "customer", "fieldtype": "Link", "in_list_view": 1, "label": "Customer", "options": "Customer", "reqd": 1},
+  {"fieldname": "purpose", "fieldtype": "Select", "in_list_view": 1, "label": "Purpose", "options": "transactional\nrefill_reminders\nmarketing\nai_health_segments", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Granted\nWithdrawn", "reqd": 1},
+  {"fieldname": "channel", "fieldtype": "Select", "label": "Channel", "options": "POS\nDesk\nPaper\nWeb\nApp\nWhatsApp", "reqd": 1},
+  {"default": "ar", "fieldname": "language", "fieldtype": "Select", "label": "Consent Language", "options": "ar\nen\nde"},
+  {"fieldname": "wording_version", "fieldtype": "Data", "label": "Wording Version", "reqd": 1},
+  {"default": "Now", "fieldname": "recorded_at", "fieldtype": "Datetime", "label": "Recorded At", "read_only": 1}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Customer Consent",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacist", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

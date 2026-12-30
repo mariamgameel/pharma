@@ -1,0 +1,192 @@
+services:
+  db:
+    image: mariadb:10.6
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+      # Every change is also written here, so last night's backup can be rolled forward to any minute.
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --expire-logs-days=35
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  eta-service:
+    build:
+      context: ./eta-service
+    restart: unless-stopped
+    environment:
+      ETA_MODE: ${ETA_MODE:-sandbox}
+      ETA_CLIENT_ID: ${ETA_CLIENT_ID:-}
+      ETA_CLIENT_SECRET: ${ETA_CLIENT_SECRET:-}
+      ETA_DB_PATH: /data/eta_service.db
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+    volumes:
+      - eta-data:/data
+    ports:
+      - "127.0.0.1:8010:8010" # this PC only: whoever reaches it can file tax receipts
+
+  saudi-service:
+    build:
+      context: ./saudi-service
+    restart: unless-stopped
+    environment:
+      SAUDI_DB_PATH: /data/saudi_service.db
+      SAUDI_MODE: ${SAUDI_MODE:-sandbox}
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      SAUDI_PHI_ENCRYPTION_KEY: ${SAUDI_PHI_ENCRYPTION_KEY:-}
+    volumes:
+      - saudi-data:/data
+    ports:
+      - "127.0.0.1:8020:8020"
+
+  ai-service:
+    build:
+      context: ./ai-service
+    restart: unless-stopped
+    environment:
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      AI_PSEUDONYM_SALT: ${AI_PSEUDONYM_SALT:?Set AI_PSEUDONYM_SALT in .env}
+    ports:
+      - "127.0.0.1:8030:8030"
+
+  eu-service:
+    build:
+      context: ./eu-service
+    restart: unless-stopped
+    environment:
+      EU_DB_PATH: /data/eu_service.db
+      EU_MODE: ${EU_MODE:-sandbox}
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      EU_TSE_SIGNING_SECRET: ${EU_TSE_SIGNING_SECRET:-}
+    volumes:
+      - eu-data:/data
+    ports:
+      - "127.0.0.1:8040:8040"
+
+  pos-app:
+    build:
+      context: ./pos-app
+      args:
+        VITE_ERP_URL: /erp
+    restart: unless-stopped
+    environment:
+      ERP_SYNC_TOKEN: ${ERP_SYNC_TOKEN:-}
+    ports:
+      - "127.0.0.1:5173:80" # this PC only: anyone who can open the till can post sales
+      - "127.0.0.1:5174:8081" # the public web shop. To open it to customers, put an https proxy in front of this port only.
+    depends_on:
+      - eta-service
+      - saudi-service
+      - ai-service
+      - eu-service
+
+  erpnext-bench:
+    image: frappe/erpnext:v15
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      ERPNEXT_ADMIN_PASSWORD: ${ERPNEXT_ADMIN_PASSWORD:?Set ERPNEXT_ADMIN_PASSWORD in .env}
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      NEXUS_ALLOW_CORS: ${NEXUS_ALLOW_CORS:-["http://localhost:5173", "http://127.0.0.1:5173"]}
+      # Messages and payments. An empty one switches that service off.
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_COMPANY: ${WHATSAPP_COMPANY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      PAYMOB_WEBHOOK_SECRET: ${PAYMOB_WEBHOOK_SECRET:-}
+      MOYASAR_WEBHOOK_SECRET: ${MOYASAR_WEBHOOK_SECRET:-}
+      PAYMOB_SECRET_KEY: ${PAYMOB_SECRET_KEY:-}
+      PAYMOB_PUBLIC_KEY: ${PAYMOB_PUBLIC_KEY:-}
+      PAYMOB_INTEGRATION_IDS: ${PAYMOB_INTEGRATION_IDS:-}
+      FAWRY_SECURITY_KEY: ${FAWRY_SECURITY_KEY:-}
+      FAWRY_MERCHANT_CODE: ${FAWRY_MERCHANT_CODE:-}
+      FAWRY_BASE_URL: ${FAWRY_BASE_URL:-}
+      MOYASAR_SECRET_KEY: ${MOYASAR_SECRET_KEY:-}
+      TAP_SECRET_KEY: ${TAP_SECRET_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      SHOP_URL: ${SHOP_URL:-}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-}
+      DISTRIBUTOR_API_URL: ${DISTRIBUTOR_API_URL:-}
+      DISTRIBUTOR_API_KEY: ${DISTRIBUTOR_API_KEY:-}
+      BOSTA_API_KEY: ${BOSTA_API_KEY:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    depends_on:
+      - db
+      - redis-cache
+      - redis-queue
+      - eta-service
+      - saudi-service
+      - ai-service
+      - eu-service
+    ports:
+      - "127.0.0.1:8080:8000" # this PC only: the demo setup creates people with public PINs
+    volumes:
+      - ./nexus_pharmacy:/home/frappe/frappe-bench/apps/nexus_pharmacy
+      - ./erpnext-start.sh:/start.sh:ro
+      - sites-data:/home/frappe/frappe-bench/sites
+    command: bash /start.sh web
+
+  # Scheduled jobs, including sending queued tax receipts every 5 minutes.
+  erpnext-worker:
+    image: frappe/erpnext:v15
+    restart: unless-stopped
+    environment:
+      NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      # Messages and payments. An empty one switches that service off.
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_COMPANY: ${WHATSAPP_COMPANY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      PAYMOB_WEBHOOK_SECRET: ${PAYMOB_WEBHOOK_SECRET:-}
+      MOYASAR_WEBHOOK_SECRET: ${MOYASAR_WEBHOOK_SECRET:-}
+      PAYMOB_SECRET_KEY: ${PAYMOB_SECRET_KEY:-}
+      PAYMOB_PUBLIC_KEY: ${PAYMOB_PUBLIC_KEY:-}
+      PAYMOB_INTEGRATION_IDS: ${PAYMOB_INTEGRATION_IDS:-}
+      FAWRY_SECURITY_KEY: ${FAWRY_SECURITY_KEY:-}
+      FAWRY_MERCHANT_CODE: ${FAWRY_MERCHANT_CODE:-}
+      FAWRY_BASE_URL: ${FAWRY_BASE_URL:-}
+      MOYASAR_SECRET_KEY: ${MOYASAR_SECRET_KEY:-}
+      TAP_SECRET_KEY: ${TAP_SECRET_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      SHOP_URL: ${SHOP_URL:-}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-}
+      DISTRIBUTOR_API_URL: ${DISTRIBUTOR_API_URL:-}
+      DISTRIBUTOR_API_KEY: ${DISTRIBUTOR_API_KEY:-}
+      BOSTA_API_KEY: ${BOSTA_API_KEY:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    depends_on:
+      - erpnext-bench
+    volumes:
+      - ./nexus_pharmacy:/home/frappe/frappe-bench/apps/nexus_pharmacy
+      - ./erpnext-start.sh:/start.sh:ro
+      - sites-data:/home/frappe/frappe-bench/sites
+    command: bash /start.sh worker
+
+volumes:
+  db-data:
+  eta-data:
+  saudi-data:
+  eu-data:
+  sites-data:

@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "till_order_id",
+  "company",
+  "channel",
+  "customer",
+  "contact_phone",
+  "delivery_address",
+  "customer_note",
+  "branch_warehouse",
+  "items",
+  "has_rx_items",
+  "prescription_attachment",
+  "prescription",
+  "pharmacist_verified_by",
+  "driver",
+  "delivery_fee",
+  "cod_amount",
+  "status",
+  "cancel_reason",
+  "dispatched_at",
+  "delivered_at",
+  "received_by",
+  "pos_invoice",
+  "proof_of_delivery",
+  "cod_settled",
+  "cod_settled_at",
+  "cod_settled_by",
+  "paid_online",
+  "payment_reference",
+  "courier",
+  "courier_tracking_no",
+  "courier_status"
+ ],
+ "fields": [
+  {
+   "default": "DEL-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DEL-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "till_order_id",
+   "fieldtype": "Data",
+   "label": "Till Order ID",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "WhatsApp",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Channel",
+   "options": "Customer App\nWeb Widget\nWhatsApp\nPhone"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "customer_note",
+   "fieldtype": "Small Text",
+   "label": "Customer Note"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Delivery Order Item"
+  },
+  {
+   "fieldname": "delivery_address",
+   "fieldtype": "Small Text",
+   "label": "Delivery Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assigned Branch",
+   "options": "Warehouse"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_rx_items",
+   "fieldtype": "Check",
+   "label": "Contains Rx Items"
+  },
+  {
+   "fieldname": "prescription_attachment",
+   "fieldtype": "Attach",
+   "label": "Uploaded Prescription"
+  },
+  {
+   "fieldname": "prescription",
+   "fieldtype": "Link",
+   "label": "Prescription",
+   "options": "Prescription"
+  },
+  {
+   "fieldname": "pharmacist_verified_by",
+   "fieldtype": "Link",
+   "label": "Rx Verified By (Pharmacist)",
+   "options": "User"
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assigned Driver",
+   "options": "User"
+  },
+  {
+   "default": "0",
+   "fieldname": "cod_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cash on Delivery (COD)"
+  },
+  {
+   "default": "0",
+   "fieldname": "delivery_fee",
+   "fieldtype": "Currency",
+   "label": "Delivery Fee"
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "New\nRx Review\nConfirmed\nOut for Delivery\nDelivered\nCancelled"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Data",
+   "label": "Cancel Reason"
+  },
+  {
+   "fieldname": "dispatched_at",
+   "fieldtype": "Datetime",
+   "label": "Left the Pharmacy At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivered_at",
+   "fieldtype": "Datetime",
+   "label": "Delivered At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Data",
+   "label": "Received By"
+  },
+  {
+   "fieldname": "pos_invoice",
+   "fieldtype": "Link",
+   "label": "Sale",
+   "options": "POS Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "proof_of_delivery",
+   "fieldtype": "Attach Image",
+   "label": "Proof of Delivery Photo"
+  },
+  {
+   "fieldname": "cod_settled",
+   "fieldtype": "Check",
+   "label": "Cash Handed In",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cod_settled_at",
+   "fieldtype": "Datetime",
+   "label": "Cash Handed In At",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cod_settled_by",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Cash Received By",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "paid_online",
+   "fieldtype": "Check",
+   "label": "Paid Online",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "courier",
+   "fieldtype": "Data",
+   "label": "Courier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "courier_tracking_no",
+   "fieldtype": "Data",
+   "label": "Courier Tracking No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "courier_status",
+   "fieldtype": "Data",
+   "label": "Courier Status",
+   "read_only": 1
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Delivery Order",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacist",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Branch Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "modified": "2026-12-30 18:00:00.000000"
+}

@@ -1,0 +1,28 @@
+{
+  "typeCheckingMode": "off",
+  "extraPaths": [
+    "frappe",
+    "erpnext",
+    "nexus_pharmacy",
+    "eta-service",
+    "saudi-service",
+    "ai-service",
+    "eu-service"
+  ],
+  "include": [
+    "nexus_pharmacy",
+    "eta-service",
+    "saudi-service",
+    "ai-service",
+    "eu-service"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "pos-app/dist",
+    "frappe",
+    "erpnext"
+  ],
+  "reportMissingImports": "error",
+  "reportUndefinedVariable": "error"
+}

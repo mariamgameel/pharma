@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "autoname": "format:{branch_warehouse}-{zone_name}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "branch_warehouse",
+  "zone_name",
+  "delivery_fee",
+  "free_delivery_threshold",
+  "eta_minutes",
+  "active",
+  "distance_km"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Branch Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zone_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Delivery Zone / District",
+   "reqd": 1
+  },
+  {
+   "default": "25",
+   "fieldname": "delivery_fee",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Delivery Fee",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "free_delivery_threshold",
+   "fieldtype": "Currency",
+   "label": "Free Delivery Above"
+  },
+  {
+   "default": "45",
+   "fieldname": "eta_minutes",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Estimated ETA (min)"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance from Branch (km)",
+   "default": "0"
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Delivery Zone",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Branch Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "zone_name",
+ "sort_order": "ASC"
+}

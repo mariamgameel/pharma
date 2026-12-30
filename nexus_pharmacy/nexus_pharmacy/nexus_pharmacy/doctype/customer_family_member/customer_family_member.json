@@ -1,0 +1,18 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["member_name", "relationship", "birth_year", "national_id_optional", "consent_refill_reminders"],
+ "fields": [
+  {"fieldname": "member_name", "fieldtype": "Data", "in_list_view": 1, "label": "Family Member Name", "reqd": 1},
+  {"default": "Dependent", "fieldname": "relationship", "fieldtype": "Select", "in_list_view": 1, "label": "Relationship", "options": "Self\nSpouse\nChild\nParent\nDependent"},
+  {"fieldname": "birth_year", "fieldtype": "Int", "in_list_view": 1, "label": "Birth Year"},
+  {"fieldname": "national_id_optional", "fieldtype": "Data", "label": "National ID (Optional)", "permlevel": 2},
+  {"default": "0", "fieldname": "consent_refill_reminders", "fieldtype": "Check", "label": "Refill Reminder Consent"}
+ ],
+ "istable": 1,
+ "module": "Nexus Pharmacy",
+ "name": "Customer Family Member",
+ "permissions": []
+}

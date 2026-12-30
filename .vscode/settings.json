@@ -1,0 +1,31 @@
+{
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/frappe",
+    "${workspaceFolder}/erpnext",
+    "${workspaceFolder}/nexus_pharmacy",
+    "${workspaceFolder}/eta-service",
+    "${workspaceFolder}/saudi-service",
+    "${workspaceFolder}/ai-service",
+    "${workspaceFolder}/eu-service"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}/frappe",
+    "${workspaceFolder}/erpnext",
+    "${workspaceFolder}/nexus_pharmacy",
+    "${workspaceFolder}/eta-service",
+    "${workspaceFolder}/saudi-service",
+    "${workspaceFolder}/ai-service",
+    "${workspaceFolder}/eu-service"
+  ],
+  "basedpyright.analysis.typeCheckingMode": "off",
+  "basedpyright.analysis.extraPaths": [
+    "${workspaceFolder}/frappe",
+    "${workspaceFolder}/erpnext",
+    "${workspaceFolder}/nexus_pharmacy",
+    "${workspaceFolder}/eta-service",
+    "${workspaceFolder}/saudi-service",
+    "${workspaceFolder}/ai-service",
+    "${workspaceFolder}/eu-service"
+  ]
+}

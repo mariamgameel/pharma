@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "patient",
+  "patient_name",
+  "prescriber_name",
+  "prescriber_license_no",
+  "prescription_date",
+  "status",
+  "attachment",
+  "items",
+  "dispensing_notes",
+  "till_prescription_id",
+  "recorded_by"
+ ],
+ "fields": [
+  {"default": "RX-.YYYY.-.#####", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "RX-.YYYY.-.#####", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "patient", "fieldtype": "Link", "in_list_view": 1, "label": "Patient", "options": "Customer", "reqd": 1},
+  {"fetch_from": "patient.customer_name", "fieldname": "patient_name", "fieldtype": "Data", "label": "Patient Name", "read_only": 1},
+  {"fieldname": "prescriber_name", "fieldtype": "Data", "in_list_view": 1, "label": "Prescriber Name", "reqd": 1},
+  {"fieldname": "prescriber_license_no", "fieldtype": "Data", "label": "Prescriber License No"},
+  {"default": "Today", "fieldname": "prescription_date", "fieldtype": "Date", "in_list_view": 1, "label": "Prescription Date", "reqd": 1},
+  {"default": "New", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "New\nPartially Filled\nFilled\nCancelled"},
+  {"fieldname": "attachment", "fieldtype": "Attach", "label": "Prescription Photo / PDF Scan"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Prescribed Items", "options": "Prescription Item", "reqd": 1},
+  {"fieldname": "dispensing_notes", "fieldtype": "Small Text", "label": "Pharmacist Counselling Notes"},
+  {"fieldname": "till_prescription_id", "fieldtype": "Data", "label": "Till Prescription No", "read_only": 1, "unique": 1, "in_standard_filter": 1},
+  {"fieldname": "recorded_by", "fieldtype": "Data", "label": "Recorded At Till By", "read_only": 1}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Prescription",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Branch Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacist", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

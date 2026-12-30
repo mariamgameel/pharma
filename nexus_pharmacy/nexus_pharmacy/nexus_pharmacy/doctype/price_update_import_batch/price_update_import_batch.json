@@ -1,0 +1,39 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "source_name",
+  "country_pack",
+  "import_file",
+  "status",
+  "total_rows",
+  "price_changes_detected",
+  "applied_at",
+  "preview_json"
+ ],
+ "fields": [
+  {"default": "PUI-.YYYY.-.#####", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "PUI-.YYYY.-.#####", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "source_name", "fieldtype": "Data", "in_list_view": 1, "label": "Source (e.g. EDA Official List)", "reqd": 1},
+  {"default": "Egypt", "fieldname": "country_pack", "fieldtype": "Select", "label": "Country Pack", "options": "Egypt\nSaudi Arabia\nGermany"},
+  {"fieldname": "import_file", "fieldtype": "Attach", "label": "CSV File"},
+  {"default": "Previewed", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Draft\nPreviewed\nApplied\nFailed"},
+  {"default": "0", "fieldname": "total_rows", "fieldtype": "Int", "in_list_view": 1, "label": "Total Rows", "read_only": 1},
+  {"default": "0", "fieldname": "price_changes_detected", "fieldtype": "Int", "in_list_view": 1, "label": "Price Changes", "read_only": 1},
+  {"fieldname": "applied_at", "fieldtype": "Datetime", "label": "Applied At", "read_only": 1},
+  {"fieldname": "preview_json", "fieldtype": "Code", "label": "Diff Preview JSON", "options": "JSON", "read_only": 1}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Price Update Import Batch",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Inventory Manager", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

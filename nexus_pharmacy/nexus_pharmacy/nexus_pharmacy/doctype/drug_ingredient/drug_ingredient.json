@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "autoname": "field:inn_name",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["inn_name", "inn_name_ar", "atc_code", "description"],
+ "fields": [
+  {"fieldname": "inn_name", "fieldtype": "Data", "in_list_view": 1, "label": "Generic / INN Name (EN)", "reqd": 1, "unique": 1},
+  {"fieldname": "inn_name_ar", "fieldtype": "Data", "in_list_view": 1, "label": "Generic Name (AR)"},
+  {"fieldname": "atc_code", "fieldtype": "Data", "in_list_view": 1, "label": "ATC Code"},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Notes"}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Drug Ingredient",
+ "permissions": [
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1},
+  {"read": 1, "role": "Pharmacist"}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

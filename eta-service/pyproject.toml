@@ -1,0 +1,11 @@
+[project]
+name = "nexus-eta-service"
+version = "0.1.0"
+description = "Egypt ETA e-Receipt Compliance Microservice for Nexus PharmaOS (Phase 1 MVP)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+]

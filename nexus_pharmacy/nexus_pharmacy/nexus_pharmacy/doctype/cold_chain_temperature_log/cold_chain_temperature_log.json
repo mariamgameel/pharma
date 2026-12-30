@@ -1,0 +1,25 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["company", "fridge_warehouse", "temperature_c", "source", "out_of_range", "severity", "recorded_at"],
+ "fields": [
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "fridge_warehouse", "fieldtype": "Link", "in_list_view": 1, "label": "Fridge Location", "options": "Warehouse", "reqd": 1},
+  {"fieldname": "temperature_c", "fieldtype": "Float", "in_list_view": 1, "label": "Temperature (°C)", "reqd": 1},
+  {"default": "Manual", "fieldname": "source", "fieldtype": "Select", "label": "Source", "options": "Manual\nIoT Sensor"},
+  {"default": "0", "fieldname": "out_of_range", "fieldtype": "Check", "in_list_view": 1, "label": "Out of Range"},
+  {"fieldname": "severity", "fieldtype": "Data", "in_list_view": 1, "label": "Status"},
+  {"default": "Now", "fieldname": "recorded_at", "fieldtype": "Datetime", "in_list_view": 1, "label": "Recorded At"}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Cold Chain Temperature Log",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacist", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Branch Manager", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

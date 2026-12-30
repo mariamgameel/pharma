@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "country_pack",
+  "message_type",
+  "reference_doctype",
+  "reference_name",
+  "status",
+  "attempts",
+  "authority_uuid",
+  "authority_status",
+  "payload_json",
+  "response_json",
+  "error_message"
+ ],
+ "fields": [
+  {
+   "default": "CMQ-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CMQ-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Egypt",
+   "fieldname": "country_pack",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Country Pack",
+   "options": "Egypt\nSaudi Arabia\nGermany"
+  },
+  {
+   "default": "ETA e-Receipt",
+   "fieldname": "message_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Message Type",
+   "options": "ETA e-Receipt\nETA e-Invoice\nZATCA Phase 2\nSFDA RSD\nNPHIES\nEU FMD\nGerman TSE\nEDA EPTTS\nXRechnung"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reference Name"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nRetry\nAccepted\nRejected\nFailed\nCancelled"
+  },
+  {
+   "default": "0",
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Attempts"
+  },
+  {
+   "fieldname": "authority_uuid",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Authority UUID"
+  },
+  {
+   "description": "Egypt: ETA takes a receipt in first and validates it a little later.",
+   "fieldname": "authority_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Authority Result",
+   "options": "\nTest only\nChecking\nValid\nInvalid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payload_json",
+   "fieldtype": "Code",
+   "label": "Payload JSON",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "response_json",
+   "fieldtype": "Code",
+   "label": "Response JSON",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error Message"
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Compliance Message Queue",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Pharmacy Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "modified": "2026-12-30 18:00:00.000000"
+}

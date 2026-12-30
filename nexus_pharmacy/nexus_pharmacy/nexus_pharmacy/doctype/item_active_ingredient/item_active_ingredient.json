@@ -1,0 +1,18 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["ingredient", "strength", "strength_uom"],
+ "fields": [
+  {"fieldname": "ingredient", "fieldtype": "Link", "in_list_view": 1, "label": "Ingredient (INN)", "options": "Drug Ingredient", "reqd": 1},
+  {"fieldname": "strength", "fieldtype": "Float", "in_list_view": 1, "label": "Strength", "reqd": 1},
+  {"fieldname": "strength_uom", "fieldtype": "Select", "in_list_view": 1, "label": "Unit", "options": "mg\ng\nmcg\nml\nIU\n%\nmg/ml\nmg/5ml", "reqd": 1}
+ ],
+ "istable": 1,
+ "module": "Nexus Pharmacy",
+ "name": "Item Active Ingredient",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

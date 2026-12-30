@@ -1,0 +1,9 @@
+{
+  "name": "Nexus PharmaOS",
+  "short_name": "PharmaOS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAE9E3",
+  "theme_color": "#466B58",
+  "description": "Offline-first Pharmacy Management System & POS"
+}

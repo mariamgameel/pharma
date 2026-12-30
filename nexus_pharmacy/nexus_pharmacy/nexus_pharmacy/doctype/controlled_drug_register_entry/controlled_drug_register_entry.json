@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "branch_warehouse",
+  "item_code",
+  "batch_no",
+  "movement_type",
+  "qty_change",
+  "running_balance",
+  "prescription",
+  "pos_invoice",
+  "prescriber_name",
+  "patient_name",
+  "patient_national_id",
+  "pharmacist",
+  "voucher_type",
+  "voucher_no"
+ ],
+ "fields": [
+  {
+   "default": "CDR-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CDR-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Branch",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Controlled Drug",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "movement_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Movement",
+   "options": "Purchase In\nDispense Out\nReturn In\nAdjustment\nPurchase Return\nTransfer In\nTransfer Out\nCancellation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty_change",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty (+/-)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "running_balance",
+   "fieldtype": "Float",
+   "label": "Running Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prescription",
+   "fieldtype": "Link",
+   "label": "Prescription",
+   "options": "Prescription"
+  },
+  {
+   "fieldname": "pos_invoice",
+   "fieldtype": "Link",
+   "label": "POS Invoice",
+   "options": "POS Invoice"
+  },
+  {
+   "fieldname": "prescriber_name",
+   "fieldtype": "Data",
+   "label": "Prescriber"
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name"
+  },
+  {
+   "fieldname": "patient_national_id",
+   "fieldtype": "Data",
+   "label": "Patient National ID"
+  },
+  {
+   "fieldname": "pharmacist",
+   "fieldtype": "Link",
+   "label": "Dispensing Pharmacist",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Data",
+   "label": "Document Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "voucher_no",
+   "fieldtype": "Data",
+   "label": "Document",
+   "read_only": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Controlled Drug Register Entry",
+ "permissions": [
+  {
+   "delete": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 0
+  },
+  {
+   "delete": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 0
+  },
+  {
+   "delete": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Branch Manager",
+   "write": 0
+  },
+  {
+   "delete": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Pharmacist",
+   "write": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "modified": "2026-12-30 18:00:00.000000"
+}

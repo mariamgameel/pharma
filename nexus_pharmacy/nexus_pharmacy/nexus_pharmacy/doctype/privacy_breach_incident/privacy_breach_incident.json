@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "title",
+  "detected_at",
+  "deadline_72h",
+  "status",
+  "affected_records_estimate",
+  "summary",
+  "authority_notified_at",
+  "subjects_notified_at"
+ ],
+ "fields": [
+  {"default": "PBI-.YYYY.-.#####", "fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "PBI-.YYYY.-.#####", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "title", "fieldtype": "Data", "in_list_view": 1, "label": "Incident Title", "reqd": 1},
+  {"default": "Now", "fieldname": "detected_at", "fieldtype": "Datetime", "in_list_view": 1, "label": "Detected At", "reqd": 1},
+  {"fieldname": "deadline_72h", "fieldtype": "Datetime", "in_list_view": 1, "label": "72-Hour Authority Deadline"},
+  {"default": "Detected", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Detected\nInvestigating\nAuthority Notified\nSubjects Notified\nClosed"},
+  {"fieldname": "affected_records_estimate", "fieldtype": "Int", "label": "Affected Customers (Est.)"},
+  {"fieldname": "summary", "fieldtype": "Text", "label": "Incident Summary & Containment"},
+  {"fieldname": "authority_notified_at", "fieldtype": "Datetime", "label": "PDPC / Authority Notified At"},
+  {"fieldname": "subjects_notified_at", "fieldtype": "Datetime", "label": "Data Subjects Notified At"}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Privacy Breach Incident",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

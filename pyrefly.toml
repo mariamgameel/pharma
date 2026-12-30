@@ -1,0 +1,25 @@
+project-includes = [
+  "nexus_pharmacy",
+  "eta-service",
+  "saudi-service",
+  "ai-service",
+  "eu-service",
+]
+
+project-excludes = [
+  "**/node_modules",
+  "**/__pycache__",
+  "pos-app/dist",
+  "frappe",
+  "erpnext",
+]
+
+search-path = [
+  "frappe",
+  "erpnext",
+  "nexus_pharmacy",
+  "eta-service",
+  "saudi-service",
+  "ai-service",
+  "eu-service",
+]

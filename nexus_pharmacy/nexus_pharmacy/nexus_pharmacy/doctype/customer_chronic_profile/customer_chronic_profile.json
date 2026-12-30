@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "family_member_name",
+  "item_code",
+  "refill_interval_days",
+  "last_dispensed_date",
+  "next_refill_date",
+  "reminder_enabled",
+  "last_reminder_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer / Account Holder",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "family_member_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient / Family Member"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Chronic Medicine",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "refill_interval_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Refill Interval (Days)"
+  },
+  {
+   "fieldname": "last_dispensed_date",
+   "fieldtype": "Date",
+   "label": "Last Dispensed"
+  },
+  {
+   "fieldname": "next_refill_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Next Refill Due"
+  },
+  {
+   "default": "0",
+   "fieldname": "reminder_enabled",
+   "fieldtype": "Check",
+   "label": "Consented Refill Reminder"
+  },
+  {
+   "fieldname": "last_reminder_on",
+   "fieldtype": "Date",
+   "label": "Last Reminder",
+   "read_only": 1
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Customer Chronic Profile",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Branch Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacist",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "modified": "2026-12-30 18:00:00.000000"
+}

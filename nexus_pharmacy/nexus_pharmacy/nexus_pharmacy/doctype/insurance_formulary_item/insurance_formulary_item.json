@@ -1,0 +1,17 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["item_code", "covered", "copay_override_pct", "requires_prior_auth"],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"default": "1", "fieldname": "covered", "fieldtype": "Check", "in_list_view": 1, "label": "Covered"},
+  {"fieldname": "copay_override_pct", "fieldtype": "Percent", "in_list_view": 1, "label": "Co-Pay Override (%)", "description": "Leave at 0 to use the contract's co-pay."},
+  {"default": "0", "fieldname": "requires_prior_auth", "fieldtype": "Check", "in_list_view": 1, "label": "Requires Prior Auth"}
+ ],
+ "istable": 1,
+ "module": "Nexus Pharmacy",
+ "name": "Insurance Formulary Item",
+ "permissions": []
+}

@@ -1,0 +1,19 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["item_code", "qty", "batch_no", "rate"],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"default": "1", "description": "In the item's stock unit, for example strips.", "fieldname": "qty", "fieldtype": "Float", "in_list_view": 1, "label": "Qty", "reqd": 1},
+  {"description": "Chosen by the till when the order leaves.", "fieldname": "batch_no", "fieldtype": "Link", "in_list_view": 1, "label": "Batch", "options": "Batch", "read_only": 1},
+  {"fieldname": "rate", "fieldtype": "Float", "in_list_view": 1, "label": "Rate", "precision": "4", "read_only": 1}
+ ],
+ "istable": 1,
+ "module": "Nexus Pharmacy",
+ "name": "Delivery Order Item",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

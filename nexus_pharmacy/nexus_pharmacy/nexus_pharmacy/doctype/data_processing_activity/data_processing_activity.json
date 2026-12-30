@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "activity_name",
+  "purpose",
+  "legal_basis",
+  "data_categories",
+  "contains_health_data",
+  "recipients",
+  "retention_period",
+  "cross_border_transfer",
+  "dpia_required",
+  "dpia_status"
+ ],
+ "fields": [
+  {"fieldname": "company", "fieldtype": "Link", "in_list_view": 1, "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "activity_name", "fieldtype": "Data", "in_list_view": 1, "label": "Processing Activity", "reqd": 1},
+  {"fieldname": "purpose", "fieldtype": "Small Text", "label": "Purpose of Processing", "reqd": 1},
+  {"fieldname": "legal_basis", "fieldtype": "Select", "in_list_view": 1, "label": "Legal Basis", "options": "Explicit Consent\nLegal Obligation\nContract Performance\nVital Interest", "reqd": 1},
+  {"fieldname": "data_categories", "fieldtype": "Small Text", "label": "Categories of Personal Data"},
+  {"default": "1", "fieldname": "contains_health_data", "fieldtype": "Check", "label": "Contains Special Category / Health Data"},
+  {"fieldname": "recipients", "fieldtype": "Small Text", "label": "Recipients / Processors (Tax, Insurance, Cloud)"},
+  {"fieldname": "retention_period", "fieldtype": "Data", "label": "Retention Period"},
+  {"default": "0", "fieldname": "cross_border_transfer", "fieldtype": "Check", "label": "Cross-Border Transfer"},
+  {"default": "1", "fieldname": "dpia_required", "fieldtype": "Check", "label": "DPIA Required"},
+  {"default": "Draft", "fieldname": "dpia_status", "fieldtype": "Select", "in_list_view": 1, "label": "DPIA Status", "options": "Not Required\nDraft\nUnder Legal Review\nApproved"}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Data Processing Activity",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

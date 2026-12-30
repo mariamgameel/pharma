@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "contract",
+  "pos_invoice",
+  "patient",
+  "member_card_no",
+  "approval_no",
+  "patient_share",
+  "insurer_share",
+  "status",
+  "rejection_reason",
+  "resubmission_count",
+  "prior_auth_status",
+  "paid_amount",
+  "paid_on",
+  "payment_reference",
+  "insurer_claim_no"
+ ],
+ "fields": [
+  {
+   "default": "CLM-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CLM-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Insurance Contract",
+   "options": "Insurance Contract",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pos_invoice",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "POS Invoice",
+   "options": "POS Invoice"
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "member_card_no",
+   "fieldtype": "Data",
+   "label": "Member Card No"
+  },
+  {
+   "fieldname": "approval_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "NPHIES / TPA Approval No"
+  },
+  {
+   "fieldname": "patient_share",
+   "fieldtype": "Currency",
+   "label": "Patient Share"
+  },
+  {
+   "fieldname": "insurer_share",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Insurer Share"
+  },
+  {
+   "default": "Submitted",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted\nApproved\nRejected\nResubmitted\nPaid\nCancelled"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason"
+  },
+  {
+   "default": "0",
+   "fieldname": "resubmission_count",
+   "fieldtype": "Int",
+   "label": "Resubmission Count"
+  },
+  {
+   "fieldname": "prior_auth_status",
+   "fieldtype": "Select",
+   "label": "Prior Approval",
+   "options": "\nRequested\nApproved\nRefused"
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid by Insurer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_on",
+   "fieldtype": "Date",
+   "label": "Paid On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference",
+   "read_only": 1
+  },
+  {
+   "fieldname": "insurer_claim_no",
+   "fieldtype": "Data",
+   "label": "Insurer Claim No",
+   "read_only": 1
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Insurance Claim",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Accountant",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "modified": "2026-12-30 18:00:00.000000"
+}

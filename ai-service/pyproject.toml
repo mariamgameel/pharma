@@ -1,0 +1,10 @@
+[project]
+name = "nexus-ai-service"
+version = "0.2.0"
+description = "AI Analytics Premium Tier for Nexus PharmaOS: Forecasting, Reorder, RFM/CLV, Refill/Churn, Expiry Risk & Anomalies (SRS §6)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+]

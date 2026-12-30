@@ -1,0 +1,154 @@
+limit_req_zone $binary_remote_addr zone=till_api:10m rate=30r/s;
+limit_req_zone $binary_remote_addr zone=pin_auth:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=storefront_api:10m rate=10r/s;
+limit_req_status 429;
+
+# The till: for the pharmacy's own computers only. It adds the key that lets sales be posted, so never publish this port.
+server {
+    listen 80;
+    server_tokens off;
+    root /usr/share/nginx/html;
+    client_max_body_size 1m;
+
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=(self), serial=(self), usb=(self)" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" always;
+
+    location / {
+        try_files $uri /index.html;
+    }
+
+    location = /sw.js {
+        add_header Cache-Control "no-cache" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # PIN check endpoint with strict brute-force rate limit.
+    location = /erp/api/method/nexus_pharmacy.api.security.check_till_pin {
+        limit_except POST { deny all; }
+        limit_req zone=pin_auth burst=10 nodelay;
+        client_max_body_size 128k;
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/erp(/.*)$ $1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "token ${ERP_SYNC_TOKEN}";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 30s;
+    }
+
+    # What the till uses, and nothing else. Beyond syncing, the back office also wants to know who is signed in on
+    # the till (X-Till-Session) and what they may do. Creating roles and single sign-on stay in the back office.
+    location ~ ^/erp/api/method/nexus_pharmacy\.api\.(accounting_export\.(export_gl_journals)|alerts\.(approve_campaign|get_push_key|list_campaigns|save_campaign|save_push_subscription)|catalog\.(compare_supplier_prices|fix_regulated_price_mismatch|get_regulated_price_mismatches)|catalog_import\.(commit_mapped_catalog_import|preview_mapped_catalog_import)|cold_chain\.(log_fridge_reading)|dashboard\.(get_home_dashboard|retry_failed_compliance_messages)|delivery\.(get_driver_cod_settlement|settle_driver_cod|sync_delivery_orders)|insights\.(create_draft|execute_assistant_query|get_ai_service_analytics|get_customer_360|get_insights)|insurance\.(check_nphies_eligibility|export_tpa_batch|export_tpa_batch_pdf|export_tpa_batch_xlsx|list_active_contracts|resubmit_claim|submit_nphies_claim)|integrations\.(check_courier|move_order|send_to_courier|suggest_branch)|loyalty_family\.(add_family_member|get_customer_loyalty_balance|get_till_customers|list_family_members)|messaging\.(send_po_to_supplier|send_receipt_to_customer|send_refill_reminders)|notifications\.(get_user_notifications|mark_notification_read)|office\.(adjust_stock|approve_purchase_order|create_purchase_order|decide_claim|file_shortage_notice|get_customer_profile|get_expense_options|get_financials|get_item_card|get_nphies_status|get_privacy_records|get_settings|get_supplier_ledger|list_audit_log|list_claims|list_delivery_zones|list_price_import_columns|list_purchase_orders|list_shortage_notices|list_suppliers|list_transfer_requests|match_claim_payment|read_supplier_invoice|receive_customer_payment|record_expense|save_breach|save_customer_details|save_delivery_zone|save_item|save_processing_activity|save_settings|save_supplier|save_supplier_price)|pos\.(get_receipt_details|sync_offline_sale|sync_shift_close|void_pos_invoice)|prescriptions\.(fetch_national_erx|find_prescription|get_controlled_drug_register|sync_prescription)|privacy\.(anonymize_customer|export_customer_data|generate_breach_notification_draft|sync_customer_consents)|reports\.(export_report|list_report_schedules|list_reports|run_report|save_report_schedule)|security\.(get_till_staff)|till_catalog\.(apply_till_prices|get_till_catalog|sync_stock_change)|transfers\.(apply_near_expiry_markdown|create_branch_transfer_dispatch|create_consolidated_po_and_allocations|create_near_expiry_supplier_return|create_purchase_order_from_suggestions|create_supplier_credit_note|create_transfer_request|get_suggested_purchase_orders|list_incoming_transfers|receive_branch_transfer|receive_purchase_order_scan))$ {
+        limit_except POST { deny all; }
+        limit_req zone=till_api burst=60 nodelay;
+        client_max_body_size 10m; # prescription scans
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/erp(/.*)$ $1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "token ${ERP_SYNC_TOKEN}";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 120s;
+    }
+
+    location /erp/ {
+        return 404;
+    }
+}
+
+# The public web shop: its own address, no key, and only what customers and payment services need.
+server {
+    listen 8081;
+    absolute_redirect off; # keep the address and port the visitor used
+
+    # Only a proxy on this same computer can reach this port, so the visitor's address it passes on can be believed.
+    set_real_ip_from 10.0.0.0/8;
+    set_real_ip_from 172.16.0.0/12;
+    set_real_ip_from 192.168.0.0/16;
+    real_ip_header X-Forwarded-For;
+    server_tokens off;
+    root /usr/share/nginx/html;
+    client_max_body_size 1m;
+
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" always;
+
+    location = / {
+        if ($arg_shop != "1") {
+            return 302 /?shop=1;
+        }
+        try_files /index.html =404;
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+    }
+
+    location ~ ^/erp/api/method/nexus_pharmacy\.api\.storefront\.(get_storefront_catalog|submit_storefront_order|request_portal_otp|verify_portal_otp|get_customer_portal_summary|update_customer_portal_consents|request_customer_self_export)$ {
+        limit_except POST { deny all; }
+        limit_req zone=storefront_api burst=20 nodelay;
+        client_max_body_size 8m; # a prescription photo of up to 5 MB, as text
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/erp(/.*)$ $1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Till-Session "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 60s;
+    }
+
+    # Payment services and WhatsApp call these. The back office checks the signature of each message.
+    location ~ ^/erp/api/method/nexus_pharmacy\.api\.(payment_gateways\.payment_webhook|messaging\.handle_whatsapp_webhook)$ {
+        limit_req zone=storefront_api burst=40 nodelay;
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/erp(/.*)$ $1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Till-Session "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 30s;
+    }
+
+    # Other systems with a key the pharmacy gave them (SRS section 9). The back office checks the key and what it may read.
+    location ~ ^/api/v1/(items|stock|orders|sales)$ {
+        limit_except POST { deny all; }
+        limit_req zone=storefront_api burst=20 nodelay;
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/api/v1/(.*)$ /api/method/nexus_pharmacy.api.integrations.public_$1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Till-Session "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 30s;
+    }
+
+    location / {
+        return 404;
+    }
+}

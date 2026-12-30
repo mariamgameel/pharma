@@ -1,0 +1,5 @@
+# The versions the tests ran with. Raise them on purpose, then run the tests.
+fastapi==0.143.0
+uvicorn==0.54.0
+pydantic==2.14.1
+cryptography==50.0.2

@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "autoname": "field:device_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "device_code",
+  "company",
+  "branch_warehouse",
+  "pos_profile",
+  "eta_pos_serial",
+  "eta_os_version",
+  "eta_client_id",
+  "eta_client_secret",
+  "eta_preshared_key",
+  "last_sync_at",
+  "active"
+ ],
+ "fields": [
+  {"fieldname": "device_code", "fieldtype": "Data", "in_list_view": 1, "label": "Device Code", "reqd": 1, "unique": 1},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "branch_warehouse", "fieldtype": "Link", "in_list_view": 1, "label": "Branch Warehouse", "options": "Warehouse", "reqd": 1},
+  {"fieldname": "pos_profile", "fieldtype": "Link", "label": "POS Profile", "options": "POS Profile"},
+  {"fieldname": "eta_pos_serial", "fieldtype": "Data", "in_list_view": 1, "label": "ETA Registered POS Serial"},
+  {"default": "Windows 11", "fieldname": "eta_os_version", "fieldtype": "Data", "label": "OS Version"},
+  {"description": "From the ETA portal, when you register this till as a POS.", "fieldname": "eta_client_id", "fieldtype": "Data", "label": "ETA Client ID"},
+  {"fieldname": "eta_client_secret", "fieldtype": "Password", "label": "ETA Client Secret"},
+  {"fieldname": "eta_preshared_key", "fieldtype": "Password", "label": "ETA Pre-shared Key"},
+  {"fieldname": "last_sync_at", "fieldtype": "Datetime", "in_list_view": 1, "label": "Last Offline Sync"},
+  {"default": "1", "fieldname": "active", "fieldtype": "Check", "label": "Active"}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "POS Device Registry",
+ "permissions": [
+  {"create": 1, "delete": 0, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "delete": 0, "read": 1, "role": "Pharmacy Owner", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

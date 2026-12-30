@@ -1,0 +1,21 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["item_code", "qty", "dispensed_qty", "dosage_instructions_ar", "dosage_instructions_en", "warnings"],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Drug Item", "options": "Item", "reqd": 1},
+  {"default": "1", "fieldname": "qty", "fieldtype": "Float", "in_list_view": 1, "label": "Prescribed Qty", "reqd": 1},
+  {"default": "0", "fieldname": "dispensed_qty", "fieldtype": "Float", "in_list_view": 1, "label": "Dispensed Qty", "no_copy": 1, "read_only": 1},
+  {"fieldname": "dosage_instructions_ar", "fieldtype": "Data", "in_list_view": 1, "label": "Dose Instructions (AR)"},
+  {"fieldname": "dosage_instructions_en", "fieldtype": "Data", "in_list_view": 1, "label": "Dose Instructions (EN)"},
+  {"fieldname": "warnings", "fieldtype": "Data", "label": "Warnings (Label)"}
+ ],
+ "istable": 1,
+ "module": "Nexus Pharmacy",
+ "name": "Prescription Item",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

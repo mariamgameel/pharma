@@ -1,0 +1,24 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["item_code", "old_price", "new_price", "change_pct", "source_batch", "changed_by", "effective_date"],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"fieldname": "old_price", "fieldtype": "Currency", "in_list_view": 1, "label": "Old Regulated Price", "read_only": 1},
+  {"fieldname": "new_price", "fieldtype": "Currency", "in_list_view": 1, "label": "New Regulated Price", "read_only": 1},
+  {"fieldname": "change_pct", "fieldtype": "Percent", "in_list_view": 1, "label": "Change (%)", "read_only": 1},
+  {"fieldname": "source_batch", "fieldtype": "Link", "label": "Import Batch", "options": "Price Update Import Batch", "read_only": 1},
+  {"fieldname": "changed_by", "fieldtype": "Link", "label": "Applied By", "options": "User", "read_only": 1},
+  {"default": "Today", "fieldname": "effective_date", "fieldtype": "Date", "in_list_view": 1, "label": "Effective Date", "read_only": 1}
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Drug Price History",
+ "permissions": [
+  {"create": 1, "delete": 0, "export": 1, "read": 1, "role": "System Manager", "write": 0},
+  {"create": 1, "delete": 0, "export": 1, "read": 1, "role": "Pharmacy Owner", "write": 0}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

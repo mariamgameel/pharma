@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "item_code",
+  "sfda_code",
+  "expected_date",
+  "reason",
+  "lead_days",
+  "meets_rule",
+  "service_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DSN-.YYYY.-.#####",
+   "hidden": 1,
+   "default": "DSN-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sfda_code",
+   "fieldtype": "Data",
+   "label": "SFDA Code"
+  },
+  {
+   "fieldname": "expected_date",
+   "fieldtype": "Date",
+   "label": "Expected Interruption",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lead_days",
+   "fieldtype": "Int",
+   "label": "Notice Given (days)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "meets_rule",
+   "fieldtype": "Check",
+   "label": "Six Months Ahead",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service_status",
+   "fieldtype": "Data",
+   "label": "Sent to Service",
+   "read_only": 1
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Drug Shortage Notice",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "read": 1,
+   "role": "Branch Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "read": 1,
+   "role": "Pharmacist",
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "read": 1,
+   "role": "Pharmacy Inventory Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

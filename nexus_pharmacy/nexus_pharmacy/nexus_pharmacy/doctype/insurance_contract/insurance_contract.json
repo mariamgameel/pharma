@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "autoname": "field:contract_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_code",
+  "company",
+  "insurer_name",
+  "policy_class",
+  "price_list",
+  "copay_pct",
+  "max_copay_cap",
+  "credit_limit",
+  "active",
+  "formulary_items",
+  "network_name",
+  "payer_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "contract_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contract Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "insurer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Insurance Company / TPA",
+   "reqd": 1
+  },
+  {
+   "fieldname": "policy_class",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Policy Class (VIP / A / B)"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Contract Price List",
+   "options": "Price List"
+  },
+  {
+   "default": "20",
+   "fieldname": "copay_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Patient Co-Pay (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_copay_cap",
+   "fieldtype": "Currency",
+   "label": "Max Co-Pay Cap"
+  },
+  {
+   "default": "0",
+   "fieldname": "credit_limit",
+   "fieldtype": "Currency",
+   "label": "Insurer Credit Limit"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "formulary_items",
+   "fieldtype": "Table",
+   "label": "Covered / Excluded Formulary",
+   "options": "Insurance Formulary Item"
+  },
+  {
+   "fieldname": "network_name",
+   "fieldtype": "Data",
+   "label": "Network"
+  },
+  {
+   "fieldname": "payer_id",
+   "fieldtype": "Data",
+   "label": "NPHIES Payer ID"
+  }
+ ],
+ "module": "Nexus Pharmacy",
+ "name": "Insurance Contract",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Pharmacy Owner",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
