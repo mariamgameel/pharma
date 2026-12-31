@@ -56,4 +56,6 @@ if [ "$(cat sites/$SITE/.nexus-version 2>/dev/null)" != "$APP_VERSION" ]; then
   bench --site $SITE migrate
   echo "$APP_VERSION" > sites/$SITE/.nexus-version
 fi
-exec bench --site $SITE serve --port 8000 --noreload
+# The same production server the official image starts. nginx (erpnext-web) serves the pages' files.
+exec env/bin/gunicorn --chdir=/home/frappe/frappe-bench/sites --bind=0.0.0.0:8000 --worker-class=gthread --worker-tmp-dir=/dev/shm \
+  --workers="${GUNICORN_WORKERS:-2}" --threads="${GUNICORN_THREADS:-4}" --timeout=120 --preload frappe.app:application

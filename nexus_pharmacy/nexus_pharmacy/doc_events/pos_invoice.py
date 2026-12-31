@@ -7,7 +7,7 @@ from datetime import date, datetime, timezone
 from nexus_pharmacy.api.loyalty_family import reverse_loyalty_points_for_invoice
 from nexus_pharmacy.api.notifications import send_role_notification
 from nexus_pharmacy.api.prescriptions import check_prescription, record_dispensed
-from nexus_pharmacy.api.security import assert_valid_pin_approval, log_audit_event
+from nexus_pharmacy.api.security import assert_valid_pin_approval, discount_limit, log_audit_event
 from nexus_pharmacy.api.till_catalog import sellable_batches
 
 
@@ -171,7 +171,7 @@ def validate_pos_invoice_cancel(doc, method=None):
 
 def validate_pos_invoice(doc, method=None):
     import frappe
-    from frappe.utils import flt, getdate
+    from frappe.utils import getdate
 
     # A till sale counts from when it was made, which may be before it is synced. Anything else counts from today
     # at the earliest, so dating an invoice back can't get an expired batch through.
@@ -183,8 +183,8 @@ def validate_pos_invoice(doc, method=None):
         doc.loyalty_program = None  # points are kept by api/loyalty_family.py; ERPNext would add its own on top
     review: list[str] = []  # wrong, but the medicine has already left the pharmacy: recorded and shown to a manager
 
-    raw_max_disc = frappe.db.get_value("User", frappe.session.user, "max_cashier_discount_pct")
-    max_disc = flt(raw_max_disc) if isinstance(raw_max_disc, (int, float, str)) else 5.0
+    # A till sends sales through a shared account, so the limit is that of the person who made the sale.
+    max_disc = discount_limit(doc.get("till_cashier") if from_till else frappe.session.user)
 
     def approve(action: str):
         # Saving a draft only checks the PIN approval; submitting uses it up.

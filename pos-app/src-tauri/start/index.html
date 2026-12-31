@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <!-- Asks for the till's address on the first start, and when it is changed from the menu. -->
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nexus PharmaOS</title>
+    <link rel="stylesheet" href="start.css" />
+    <script src="start.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Nexus PharmaOS</h1>
+      <form id="form" novalidate>
+        <label for="address">عنوان نقطة البيع <span lang="en" dir="ltr">Till address</span></label>
+        <input id="address" dir="ltr" placeholder="till.example.com" autocomplete="off" spellcheck="false" autofocus aria-describedby="message" />
+        <p id="warning" class="note" hidden>
+          المبيعات التي لم تُرسل تبقى مع العنوان القديم. دع نقطة البيع ترسل كل شيء أولاً.
+          <span lang="en" dir="ltr">Sales not sent yet stay with the old address. Let the till send everything first.</span>
+        </p>
+        <p id="message" class="error" role="alert"></p>
+        <button id="open" type="submit">فتح <span lang="en">Open</span></button>
+        <button id="cancel" type="button" class="quiet" hidden>إلغاء <span lang="en">Cancel</span></button>
+      </form>
+    </main>
+  </body>
+</html>

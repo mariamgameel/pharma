@@ -36,17 +36,21 @@ docker compose up -d --build
 ```
 If a tax service then keeps restarting with "readonly database", its data is from an older version. Run this once for each (`eta-service`, `saudi-service`, `eu-service`): `docker compose run --rm --no-deps -u 0 --entrypoint chown eta-service -R appuser:appuser /data`, then `docker compose restart`.
 
-The first start installs ERPNext and takes a few minutes. Then create the demo pharmacy and connect the till to it (Git Bash):
+The first start installs ERPNext and takes a few minutes. Then create the demo pharmacy (Git Bash). It prints a code: type it on the till to connect it:
 ```bash
 bash setup-demo.sh
 ```
 - Till: `http://127.0.0.1:5173`
 - Back office: `http://127.0.0.1:8080` (user `Administrator`; the password is `ERPNEXT_ADMIN_PASSWORD` in `.env`).
-- Web shop: `http://127.0.0.1:5174`. To publish it, point an HTTPS proxy on this computer at port **5174 only**. Never publish 5173: that port adds the key that posts sales.
+- Web shop: `http://127.0.0.1:5174`. To put the shop and the tills online, follow `HOSTING.md`; don't publish 5173 or 5174 in any other way.
 - Keep a private copy of `.env`. Without `SAUDI_PHI_ENCRYPTION_KEY`, stored claims can't be read again.
 - Stored customer data on a till is encrypted only when the till is opened over HTTPS or at `localhost`/`127.0.0.1`; browsers don't offer encryption on other plain `http://` addresses.
 - Only the Docker till sends sales to the back office; `npm run dev` keeps them on the device.
 - Pharmacists record prescriptions on the till under Prescriptions. They sync before the sales that use them.
+- **Connecting tills:** each computer is connected once, with a code from its POS Device Registry entry (Connect a computer). The till takes its company, branch and device from there, and reaches only those. A real pharmacy runs `bash setup-tills.sh` once instead of `setup-demo.sh`. See `HOSTING.md`.
+- **Discounts and returns:** each person may give discounts up to Max Cashier Discount on their User (5% if not set). More than that, and every return, needs another pharmacist's or manager's PIN. Only a Pharmacy Owner may approve their own.
+- **API documentation (Swagger):** `http://127.0.0.1:8050`. Without Docker: `python -m http.server 8050 --bind 127.0.0.1 --directory api-docs`. The page is for reading; it needs internet for Swagger's own files. To try calls to a tax or AI service, open that service's own page, for example `http://127.0.0.1:8010/docs`, with `NEXUS_SERVICE_API_KEY` as `X-API-Key`. After changing an API, run `python api-docs/build.py`.
+- **Desktop app:** build the installer with `npm run desktop:build` in `pos-app`. It opens the hosted till, online or offline, and prints to network receipt printers (not yet tried on a real one). `npm run desktop:release` makes the signed installer and automatic updates; see step 5 in `DESKTOP-APP-PLAN.md`.
 - **Till staff:** people sign in on the till with a PIN. In the back office, open the User, give them a role (Pharmacy Cashier, Pharmacist, Branch Manager or Pharmacy Owner) and type a Till PIN (4 to 6 digits). To remove someone, disable the user; tills follow within 5 minutes while online.
 - Demo PINs: Ahmed (cashier) `5713`, Dr. Sara (pharmacist) `4829`, Mona (owner) `7264`. They are public, so change them before real use.
 - PINs are checked by the back office. Without internet, a PIN works only on a till where it was used in the last 7 days. Five wrong tries lock that person for 10 minutes.

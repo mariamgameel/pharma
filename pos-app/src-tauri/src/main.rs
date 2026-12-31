@@ -1,7 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod till;
+mod update;
+
 use std::io::Write;
-use std::net::{Ipv4Addr, SocketAddr, TcpStream};
+use std::net::{Ipv4Addr, Shutdown, SocketAddr, TcpStream};
 use std::time::Duration;
 
 const MAX_ESCPOS_PAYLOAD_BYTES: usize = 262_144;
@@ -25,7 +28,9 @@ fn is_rfc1918_private_lan(ip: Ipv4Addr) -> bool {
 
 /// Send raw ESC/POS bytes (including Arabic GS v 0 raster + QR + drawer kick)
 /// directly to a LAN thermal receipt printer (allowed ports: 9100, 9101, 9102).
-#[tauri::command]
+///
+/// `async` runs it off the main thread, so a printer that is off can't freeze the window.
+#[tauri::command(async)]
 fn print_escpos_lan(printer_ip: String, port: u16, payload: Vec<u8>) -> Result<String, String> {
     let ip: Ipv4Addr = printer_ip
         .trim()
@@ -56,16 +61,54 @@ fn print_escpos_lan(printer_ip: String, port: u16, payload: Vec<u8>) -> Result<S
     let mut stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
         .map_err(|e| format!("Failed to connect to printer {addr}: {e}"))?;
 
+    // A printer that is out of paper stops taking data instead of reporting an error.
+    stream
+        .set_write_timeout(Some(Duration::from_secs(10)))
+        .map_err(|e| format!("Failed to prepare printer {addr}: {e}"))?;
+
     stream
         .write_all(&payload)
         .map_err(|e| format!("Failed writing ESC/POS payload: {e}"))?;
-    stream.flush().map_err(|e| format!("Flush failed: {e}"))?;
+    stream
+        .shutdown(Shutdown::Write)
+        .map_err(|e| format!("Failed to finish printing: {e}"))?;
     Ok(format!("Sent {} bytes to {}", payload.len(), addr))
 }
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![print_escpos_lan])
+        // Must be first: a second start hands over to the first and ends.
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| till::show_window(app)))
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .invoke_handler(tauri::generate_handler![
+            print_escpos_lan,
+            till::current_address,
+            till::check_address,
+            till::open_till
+        ])
+        .setup(|app| Ok(till::start(app.handle())?))
         .run(tauri::generate_context!())
         .expect("error while running Nexus PharmaOS POS desktop shell");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn prints_only_to_printers_on_the_local_network() {
+        for ip in ["8.8.8.8", "127.0.0.1", "169.254.1.1", "172.32.0.1", "0.0.0.0", "printer.example.com", ""] {
+            assert!(print_escpos_lan(ip.into(), 9100, vec![0]).is_err(), "{ip}");
+        }
+        for ip in ["10.0.0.5", "172.16.0.1", "172.31.9.9", "192.168.1.50"] {
+            assert!(is_rfc1918_private_lan(ip.parse().unwrap()), "{ip}");
+        }
+    }
+
+    #[test]
+    fn refuses_other_ports_and_very_large_jobs() {
+        assert!(print_escpos_lan("192.168.1.50".into(), 80, vec![0]).unwrap_err().contains("port"));
+        let large = vec![0; MAX_ESCPOS_PAYLOAD_BYTES + 1];
+        assert!(print_escpos_lan("192.168.1.50".into(), 9100, large).unwrap_err().contains("too large"));
+    }
 }

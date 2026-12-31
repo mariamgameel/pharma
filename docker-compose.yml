@@ -86,8 +86,10 @@ services:
     environment:
       ERP_SYNC_TOKEN: ${ERP_SYNC_TOKEN:-}
     ports:
-      - "127.0.0.1:5173:80" # this PC only: anyone who can open the till can post sales
+      - "127.0.0.1:5173:80" # this PC only. For other computers use docker-compose.online.yml, which adds https
       - "127.0.0.1:5174:8081" # the public web shop. To open it to customers, put an https proxy in front of this port only.
+    volumes:
+      - ./desktop-updates:/usr/share/nginx/html/desktop:ro # made by "npm run desktop:release"
     depends_on:
       - eta-service
       - saudi-service
@@ -101,6 +103,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       ERPNEXT_ADMIN_PASSWORD: ${ERPNEXT_ADMIN_PASSWORD:?Set ERPNEXT_ADMIN_PASSWORD in .env}
       NEXUS_SERVICE_API_KEY: ${NEXUS_SERVICE_API_KEY:?Set NEXUS_SERVICE_API_KEY in .env}
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
       NEXUS_ALLOW_CORS: ${NEXUS_ALLOW_CORS:-["http://localhost:5173", "http://127.0.0.1:5173"]}
       # Messages and payments. An empty one switches that service off.
       WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
@@ -121,6 +124,7 @@ services:
       TAP_SECRET_KEY: ${TAP_SECRET_KEY:-}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       SHOP_URL: ${SHOP_URL:-}
+      SHOP_COMPANY: ${SHOP_COMPANY:-}
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
       DISTRIBUTOR_API_URL: ${DISTRIBUTOR_API_URL:-}
       DISTRIBUTOR_API_KEY: ${DISTRIBUTOR_API_KEY:-}
@@ -136,13 +140,38 @@ services:
       - saudi-service
       - ai-service
       - eu-service
-    ports:
-      - "127.0.0.1:8080:8000" # this PC only: the demo setup creates people with public PINs
     volumes:
       - ./nexus_pharmacy:/home/frappe/frappe-bench/apps/nexus_pharmacy
       - ./erpnext-start.sh:/start.sh:ro
       - sites-data:/home/frappe/frappe-bench/sites
     command: bash /start.sh web
+
+  # The back office's web address. It serves the pages' files and passes everything else on to erpnext-bench.
+  erpnext-web:
+    image: frappe/erpnext:v15
+    restart: unless-stopped
+    command: nginx-entrypoint.sh
+    environment:
+      BACKEND: erpnext-bench:8000
+      SOCKETIO: erpnext-bench:9000 # live updates are not used; the name only has to exist
+      FRAPPE_SITE_NAME_HEADER: pharmacy.local
+    depends_on:
+      erpnext-bench:
+        condition: service_started
+        restart: true # its address changes when it is recreated
+    ports:
+      - "127.0.0.1:8080:8080" # this PC only
+    volumes:
+      - sites-data:/home/frappe/frappe-bench/sites
+
+  # Swagger: what every API offers, for developers.
+  api-docs:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8050:80" # this PC only
+    volumes:
+      - ./api-docs:/usr/share/nginx/html:ro
 
   # Scheduled jobs, including sending queued tax receipts every 5 minutes.
   erpnext-worker:
@@ -169,6 +198,7 @@ services:
       TAP_SECRET_KEY: ${TAP_SECRET_KEY:-}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       SHOP_URL: ${SHOP_URL:-}
+      SHOP_COMPANY: ${SHOP_COMPANY:-}
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
       DISTRIBUTOR_API_URL: ${DISTRIBUTOR_API_URL:-}
       DISTRIBUTOR_API_KEY: ${DISTRIBUTOR_API_KEY:-}

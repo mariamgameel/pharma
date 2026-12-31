@@ -1,0 +1,1365 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Nexus PharmaOS - AI Analytics Premium Tier",
+  "version": "0.2.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/forecast/demand": {
+   "post": {
+    "summary": "Demand And Reorder",
+    "operationId": "demand_and_reorder_api_v1_ai_forecast_demand_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DemandForecastRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/customers/segments": {
+   "post": {
+    "summary": "Customer Segments",
+    "operationId": "customer_segments_api_v1_ai_customers_segments_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerSegmentRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/basket/bundles": {
+   "post": {
+    "summary": "Basket Bundles",
+    "operationId": "basket_bundles_api_v1_ai_basket_bundles_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BasketAnalysisRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/alerts/expiry-risk": {
+   "post": {
+    "summary": "Expiry Risk Alert",
+    "operationId": "expiry_risk_alert_api_v1_ai_alerts_expiry_risk_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExpiryRiskRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/anomalies/cashiers": {
+   "post": {
+    "summary": "Cashier Anomalies",
+    "operationId": "cashier_anomalies_api_v1_ai_anomalies_cashiers_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CashierAnomalyRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/metrics/mape": {
+   "post": {
+    "summary": "Forecast Accuracy",
+    "operationId": "forecast_accuracy_api_v1_ai_metrics_mape_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MapeRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/customers/360": {
+   "post": {
+    "summary": "Customer 360",
+    "operationId": "customer_360_api_v1_ai_customers_360_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Customer360Request"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/customers/cohorts": {
+   "post": {
+    "summary": "Customer Cohorts",
+    "operationId": "customer_cohorts_api_v1_ai_customers_cohorts_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerCohortsRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/alerts/winback": {
+   "post": {
+    "summary": "Winback Alerts",
+    "operationId": "winback_alerts_api_v1_ai_alerts_winback_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WinbackRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/alerts/price-watch": {
+   "post": {
+    "summary": "Price Watch Alerts",
+    "operationId": "price_watch_alerts_api_v1_ai_alerts_price_watch_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PriceWatchRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/anomalies/sales": {
+   "post": {
+    "summary": "Sales Anomalies",
+    "operationId": "sales_anomalies_api_v1_ai_anomalies_sales_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SalesAnomalyRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/alerts/refills-due": {
+   "post": {
+    "summary": "Refills Due Alerts",
+    "description": "Return consent-gated list of chronic refill customers due this week (AI-ALR-03, DP-02).",
+    "operationId": "refills_due_alerts_api_v1_ai_alerts_refills_due_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefillsDueRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/benchmarks": {
+   "post": {
+    "summary": "Anonymized Benchmarks",
+    "description": "Aggregated anonymized cross-tenant benchmarks strictly requiring tenant opt-in (AI-GRD-03).",
+    "operationId": "anonymized_benchmarks_api_v1_ai_benchmarks_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BenchmarksRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/assistant/ask": {
+   "post": {
+    "summary": "Assistant Ask",
+    "operationId": "assistant_ask_api_v1_ai_assistant_ask_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssistantAskRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AssistantAskRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "question": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "branch": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 128
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "question"
+    ],
+    "title": "AssistantAskRequest"
+   },
+   "BasketAnalysisRequest": {
+    "properties": {
+     "baskets": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array",
+       "maxItems": 100
+      },
+      "type": "array",
+      "maxItems": 5000,
+      "title": "Baskets"
+     },
+     "min_support_count": {
+      "type": "integer",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Min Support Count",
+      "default": 2
+     }
+    },
+    "type": "object",
+    "required": [
+     "baskets"
+    ],
+    "title": "BasketAnalysisRequest"
+   },
+   "BenchmarksRequest": {
+    "properties": {
+     "benchmark_opt_in": {
+      "type": "boolean",
+      "title": "Benchmark Opt In",
+      "default": false
+     },
+     "country_pack": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Country Pack",
+      "default": "Egypt"
+     }
+    },
+    "type": "object",
+    "title": "BenchmarksRequest"
+   },
+   "CashierAnomalyRequest": {
+    "properties": {
+     "shifts": {
+      "items": {
+       "$ref": "#/components/schemas/CashierShift"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Shifts"
+     }
+    },
+    "type": "object",
+    "required": [
+     "shifts"
+    ],
+    "title": "CashierAnomalyRequest"
+   },
+   "CashierShift": {
+    "properties": {
+     "cashier": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cashier"
+     },
+     "shift_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shift Id"
+     },
+     "void_and_discount_total": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Void And Discount Total",
+      "default": 0.0
+     },
+     "returns_total": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Returns Total",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "title": "CashierShift"
+   },
+   "Customer360Request": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "maxLength": 128,
+      "title": "Customer Id",
+      "default": ""
+     },
+     "customer_token": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 128
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Token"
+     },
+     "orders": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Orders"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id"
+    ],
+    "title": "Customer360Request"
+   },
+   "CustomerCohortsRequest": {
+    "properties": {
+     "customer_months": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 20000,
+      "title": "Customer Months"
+     }
+    },
+    "type": "object",
+    "title": "CustomerCohortsRequest"
+   },
+   "CustomerSegmentRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "country_pack": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Country Pack",
+      "default": "Egypt"
+     },
+     "top_10_spend_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Top 10 Spend Threshold",
+      "default": 5000.0
+     },
+     "customers": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 5000,
+      "title": "Customers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id"
+    ],
+    "title": "CustomerSegmentRequest"
+   },
+   "DailyRevenueRow": {
+    "properties": {
+     "date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "branch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch"
+     },
+     "revenue": {
+      "type": "number",
+      "title": "Revenue",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "title": "DailyRevenueRow"
+   },
+   "DemandForecastRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "item_code": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Item Code"
+     },
+     "branch": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Branch"
+     },
+     "daily_sales": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "maxItems": 3650,
+      "title": "Daily Sales"
+     },
+     "current_stock": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Current Stock"
+     },
+     "horizon_days": {
+      "type": "integer",
+      "maximum": 365.0,
+      "minimum": 1.0,
+      "title": "Horizon Days",
+      "default": 28
+     },
+     "seasonality_multiplier": {
+      "type": "number",
+      "maximum": 10.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Seasonality Multiplier",
+      "default": 1.0
+     },
+     "history_days": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 36500.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "History Days"
+     },
+     "lead_time_days": {
+      "type": "integer",
+      "maximum": 365.0,
+      "minimum": 0.0,
+      "title": "Lead Time Days",
+      "default": 3
+     },
+     "safety_days": {
+      "type": "integer",
+      "maximum": 365.0,
+      "minimum": 0.0,
+      "title": "Safety Days",
+      "default": 7
+     },
+     "pack_size": {
+      "type": "integer",
+      "maximum": 10000.0,
+      "minimum": 1.0,
+      "title": "Pack Size",
+      "default": 1
+     },
+     "expiring_soon_units": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Expiring Soon Units",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "item_code",
+     "branch",
+     "daily_sales",
+     "current_stock"
+    ],
+    "title": "DemandForecastRequest"
+   },
+   "ExpiryRiskRequest": {
+    "properties": {
+     "item_code": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Item Code"
+     },
+     "source_branch": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Source Branch"
+     },
+     "batch_qty": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Batch Qty"
+     },
+     "unit_cost": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Unit Cost"
+     },
+     "days_until_expiry": {
+      "type": "integer",
+      "title": "Days Until Expiry"
+     },
+     "source_daily_velocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Source Daily Velocity"
+     },
+     "peer_branch_velocities": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "maxProperties": 500,
+      "title": "Peer Branch Velocities"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_code",
+     "source_branch",
+     "batch_qty",
+     "unit_cost",
+     "days_until_expiry",
+     "source_daily_velocity"
+    ],
+    "title": "ExpiryRiskRequest"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "MapeRequest": {
+    "properties": {
+     "actuals": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Actuals"
+     },
+     "forecasts": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Forecasts"
+     }
+    },
+    "type": "object",
+    "title": "MapeRequest"
+   },
+   "PriceWatchRequest": {
+    "properties": {
+     "price_pairs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Price Pairs"
+     },
+     "threshold_pct": {
+      "type": "number",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Threshold Pct",
+      "default": 5.0
+     }
+    },
+    "type": "object",
+    "title": "PriceWatchRequest"
+   },
+   "RefillsDueRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "customers": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 5000,
+      "title": "Customers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id"
+    ],
+    "title": "RefillsDueRequest"
+   },
+   "SalesAnomalyRequest": {
+    "properties": {
+     "daily_revenues": {
+      "items": {
+       "$ref": "#/components/schemas/DailyRevenueRow"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Daily Revenues"
+     }
+    },
+    "type": "object",
+    "title": "SalesAnomalyRequest"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "WinbackRequest": {
+    "properties": {
+     "country_pack": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Country Pack",
+      "default": "Egypt"
+     },
+     "customers": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 5000,
+      "title": "Customers"
+     }
+    },
+    "type": "object",
+    "title": "WinbackRequest"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8030",
+   "description": "Local Docker"
+  }
+ ]
+}

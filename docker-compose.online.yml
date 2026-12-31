@@ -1,0 +1,20 @@
+# Puts the web shop and the tills on the internet over https. See HOSTING.md.
+# docker compose -f docker-compose.yml -f docker-compose.online.yml up -d --build
+services:
+  https-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SHOP_DOMAIN: ${SHOP_DOMAIN:?Set SHOP_DOMAIN in .env}
+      TILL_DOMAIN: ${TILL_DOMAIN:?Set TILL_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # the certificates
+    depends_on:
+      - pos-app
+
+volumes:
+  caddy-data:

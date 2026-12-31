@@ -12,6 +12,7 @@ function esc(s: unknown): string {
 /**
  * Bilingual 50x30mm RTL HTML label sheet for Egypt-standard thermal label printers
  * (Xprinter XP-370B, TSC, Zebra via Windows/OS thermal driver).
+ * It holds no script: the till's security rules block those, so whoever opens it calls print().
  */
 export function buildRxLabelsHtml(rx: PrescriptionRecord, catalog: PharmacyItem[], pharmacy?: PharmacyInfo | null): string {
   const byCode = new Map(catalog.map((c) => [c.itemCode, c]));
@@ -51,7 +52,7 @@ export function buildRxLabelsHtml(rx: PrescriptionRecord, catalog: PharmacyItem[
   @media print { .lbl { border: none; } }
 </style>
 </head>
-<body onload="window.print()">${cards}</body>
+<body>${cards}</body>
 </html>`;
 }
 

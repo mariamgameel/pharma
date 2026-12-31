@@ -7,6 +7,10 @@ export interface StaffMember {
   full_name: string;
   role: "cashier" | "pharmacist" | "manager";
   can_approve: boolean;
+  /** Only an owner may sign off their own discounts and returns. */
+  can_self_approve?: boolean;
+  /** The highest discount (%) this person may give without someone else's PIN. Missing in lists saved by earlier versions. */
+  max_discount_pct?: number;
   can_view_phi: boolean;
   can_view_cost: boolean;
   /** Changes when the PIN does. */
@@ -21,7 +25,7 @@ export type PinPurpose = "sign_in" | "approve";
 export type PinResult =
   | { ok: true; proof?: string; session?: string }
   | { ok: false; reason: "wrong"; left: number }
-  | { ok: false; reason: "locked" | "not_allowed" | "offline_unknown" }
+  | { ok: false; reason: "locked" | "not_allowed" | "second_person" | "offline_unknown" }
   | { ok: false; reason: "refused"; message: string };
 
 /** What is kept so a person can still use their PIN without internet, for a week after the back office last accepted it. */
@@ -39,7 +43,7 @@ const DEV_AUTH_ENABLED = import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEV_
 const DEV_PIN = DEV_AUTH_ENABLED ? "4829" : null;
 /** Only for `npm run dev` with VITE_ENABLE_DEV_AUTH=1, which has no back office. Not in the built till. */
 const DEV_STAFF: StaffMember[] = DEV_AUTH_ENABLED
-  ? [{ user: "dev@localhost", full_name: "Dev", role: "manager", can_approve: true, can_view_phi: true, can_view_cost: true, pin_stamp: "dev" }]
+  ? [{ user: "dev@localhost", full_name: "Dev", role: "manager", can_approve: true, can_self_approve: true, can_view_phi: true, can_view_cost: true, pin_stamp: "dev" }]
   : [];
 
 /** Null when the back office can't be reached or refuses. */
@@ -103,5 +107,6 @@ export async function checkPin(config: SyncConfig, member: StaffMember, pin: str
     await rememberPin(member, pin).catch(() => {});
     return { ok: true, ...(data.proof ? { proof: data.proof } : {}), ...(data.session ? { session: data.session } : {}) };
   }
-  return data.reason === "wrong" ? { ok: false, reason: "wrong", left: data.attempts_left } : { ok: false, reason: data.reason === "locked" ? "locked" : "not_allowed" };
+  if (data.reason === "wrong") return { ok: false, reason: "wrong", left: data.attempts_left };
+  return { ok: false, reason: data.reason === "locked" || data.reason === "second_person" ? data.reason : "not_allowed" };
 }

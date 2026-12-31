@@ -19,6 +19,7 @@ APPROVER_ROLES = {"System Manager", "Pharmacy Owner", "Branch Manager", "Pharmac
 SECOND_PERSON_ACTIONS = {"void_after_payment", "return", "price_override", "line_discount", "invoice_discount"}
 PIN_TOKEN_TTL_SECONDS = 300
 MAX_PIN_FAILURES = 5
+DEFAULT_DISCOUNT_LIMIT = 5.0
 PIN_LOCK_SECONDS = 600
 TILL_ROLES = APPROVER_ROLES | {"Pharmacy Cashier"}
 TILL_CALLERS = ("Pharmacy Till Sync", "System Manager")
@@ -129,6 +130,14 @@ def _people_behind_request(user: str | None) -> list[str]:
     return list(dict.fromkeys([frappe.session.user, acting_user() or frappe.session.user]))
 
 
+def till_device() -> dict[str, Any] | None:
+    """The connected till this request comes from (see devices.check_till_device), or None when it isn't from a till."""
+    import frappe
+
+    device = getattr(frappe.local, "till_device", None)
+    return device if isinstance(device, dict) else None
+
+
 def assert_company_access(company: str | None, user: str | None = None) -> str:
     """Verify the caller is authorized to access the requested Company."""
     import frappe
@@ -136,6 +145,9 @@ def assert_company_access(company: str | None, user: str | None = None) -> str:
     if not company:
         frappe.throw("Company is required.")
         return ""
+    device = till_device()
+    if device and company != device["company"]:
+        _deny(f"This till belongs to {device['company']}, not to '{company}'.")
     for person in _people_behind_request(user):
         allowed = permitted_companies(person)
         if allowed is not None and company not in allowed:
@@ -209,6 +221,9 @@ def assert_pos_profile(pos_profile: str | None, company: str | None = None) -> s
     """A POS Profile that exists, belongs to the company, and is one the caller may use. Returns its warehouse."""
     import frappe
 
+    device = till_device()
+    if device and pos_profile != device["pos_profile"]:
+        _deny(f"This till sells for {device['pos_profile']}, not for '{pos_profile}'.")
     row = frappe.db.get_value("POS Profile", pos_profile, ["company", "warehouse"], as_dict=True) if pos_profile else None
     if not row:
         frappe.throw(f"POS Profile {pos_profile or '(none)'} was not found.")
@@ -362,6 +377,27 @@ def require_till_or(roles: tuple[str, ...]) -> str:
     return user if TILL_ACCOUNT_ROLE in set(frappe.get_roles(user)) else require_role(roles)
 
 
+def discount_limit(user: str | None) -> float:
+    """The highest discount in percent this person may give on their own."""
+    import frappe
+
+    limit = frappe.db.get_value("User", user, "max_cashier_discount_pct") if user else None
+    return float(limit) if isinstance(limit, (int, float, str)) and str(limit).strip() else DEFAULT_DISCOUNT_LIMIT
+
+
+def needs_second_person(details: str | None, requester: str) -> bool:
+    """Whether what is being approved on a till is one of SECOND_PERSON_ACTIONS: money back, or more discount than the requester may give."""
+    try:
+        asked = json.loads(details or "")
+        if not isinstance(asked, dict) or asked.get("type") != "sale":
+            return False
+        lines = [(float(i[2] or 0), float(i[4] or 0)) for i in asked.get("items") or []]
+    except (ValueError, TypeError, IndexError, KeyError):
+        return False  # it will not match what is recorded, so it proves nothing (see approval_problem)
+    limit = discount_limit(requester)
+    return any(qty < 0 or discount > limit for qty, discount in lines)
+
+
 def _plain(value):
     """Numbers from the till and from here compare equal whether written 2, 2.0 or 2.00001."""
     if isinstance(value, (list, tuple)):
@@ -388,14 +424,14 @@ def approval_problem(user: str | None, approval: dict | None, expected: dict) ->
 
 
 @contextmanager
-def till_approval(user: str | None, approval: dict | None, expected: dict, require_proof: bool = False):
+def till_approval(user: str | None, approval: dict | None, expected: dict, require_proof: bool = False, requester: str | None = None):
     """While a till's work is recorded. Set require_proof=True for actions that must not bypass online PIN proof."""
     import frappe
 
     problem = approval_problem(user, approval, expected)
     if require_proof and problem:
         frappe.throw(f"Cryptographically verified PIN approval is required: {problem}")
-    state = {"user": user, "problem": problem, "used": False}
+    state = {"user": user, "problem": problem, "used": False, "requester": requester}
     frappe.flags.till_approval = state
     try:
         yield state
@@ -562,7 +598,7 @@ def get_till_staff() -> dict:
     for r in cast(list[dict[str, Any]], frappe.get_all("Has Role", {"parenttype": "User", "role": ["in", list(TILL_ROLES)]}, ["parent", "role"])):
         roles.setdefault(str(r["parent"]), set()).add(str(r["role"]))
     staff = []
-    for u in cast(list[dict[str, Any]], frappe.get_all("User", {"name": ["in", list(roles) or [""]], "enabled": 1}, ["name", "full_name"], order_by="full_name")):
+    for u in cast(list[dict[str, Any]], frappe.get_all("User", {"name": ["in", list(roles) or [""]], "enabled": 1}, ["name", "full_name", "max_cashier_discount_pct"], order_by="full_name")):
         u_name = str(u["name"])
         u_full = str(u.get("full_name") or u_name)
         stored = get_decrypted_password("User", u_name, "pos_pin_hash", raise_exception=False)
@@ -576,6 +612,8 @@ def get_till_staff() -> dict:
                 "full_name": u_full,
                 "role": "pharmacist" if "Pharmacist" in mine else "manager" if approver else "cashier",
                 "can_approve": approver,
+                "can_self_approve": "Pharmacy Owner" in mine,
+                "max_discount_pct": DEFAULT_DISCOUNT_LIMIT if u.get("max_cashier_discount_pct") is None else float(u["max_cashier_discount_pct"]),
                 "can_view_phi": bool(mine & PHI_ALLOWED_ROLES),
                 "can_view_cost": approver or has_permission_flag(u_name, "cost.view"),
                 "pin_stamp": _pin_stamp(u_name, stored),  # a till forgets the old PIN when this changes
@@ -597,6 +635,8 @@ def check_till_pin(user: str, pin: str, purpose: str = "sign_in", details: str |
     roles = set(frappe.get_roles(user)) if frappe.db.get_value("User", user, "enabled") else set()
     if not roles & (APPROVER_ROLES if purpose == "approve" else TILL_ROLES):
         return {"ok": False, "reason": "not_allowed"}
+    if purpose == "approve" and user == acting_user() and "Pharmacy Owner" not in roles and needs_second_person(details, user):
+        return {"ok": False, "reason": "second_person"}
     left = _try_pin(user, pin)
     log_audit_event(action=f"till_{purpose}" if left is None else f"till_{purpose}_failed", reference_doctype="User", reference_name=user,
                     after_data={"details": details} if details else None)
@@ -689,6 +729,9 @@ def assert_valid_pin_approval(approver_user: str | None, action: str, approval_t
     till = frappe.flags.get("till_approval")
     if till and till["user"] == approver_user:
         till["used"] = True
+        # The goods or money have already changed hands, so it is recorded, and a manager is told.
+        if action in SECOND_PERSON_ACTIONS and till.get("requester") == approver_user and "Pharmacy Owner" not in roles:
+            till["problem"] = "They approved their own work; someone else should have."
         return
     if approver_user == frappe.session.user and roles.intersection({"System Manager", "Pharmacy Owner"}):
         return

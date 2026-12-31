@@ -7,8 +7,6 @@ COMPANY = "Demo Egypt Pharmacy"
 ABBR = "DEP"
 POS_PROFILE = "Main Branch POS"
 SHOP = f"Main Branch - {ABBR}"
-SYNC_USER = "till-sync@pharmacy.eg"
-SYNC_ROLE = "Pharmacy Till Sync"
 QUARANTINE = f"Quarantine - {ABBR}"
 
 # code, name, Arabic name, generic, tax code, barcode, strips per pack, pack price, Rx-only, schedule, VAT?, batches
@@ -194,25 +192,5 @@ def create_demo_data():
             frappe.get_doc({"doctype": "Delivery Order", "company": COMPANY, "channel": channel, "customer": customer,
                             "contact_phone": phone, "delivery_address": address, "branch_warehouse": SHOP, "delivery_fee": 25,
                             "items": [{"item_code": c, "qty": q} for c, q in lines]}).insert(ignore_permissions=True)
-    # Account the till's web server uses to send sales. It has no password, only an API key.
-    if not frappe.db.exists("Role", SYNC_ROLE):
-        frappe.get_doc({"doctype": "Role", "role_name": SYNC_ROLE, "desk_access": 0}).insert(ignore_permissions=True)
-    # Sales Manager is the ERPNext role that may open and close point-of-sale sessions.
-    sync_user = _ensure("User", SYNC_USER, email=SYNC_USER, first_name="Till sync", send_welcome_email=0)
-    sync_user.set("roles", [{"role": r} for r in (SYNC_ROLE, "Sales Manager", "Sales User", "Accounts User", "Stock User")])
-    sync_user.save(ignore_permissions=True)
     frappe.db.commit()
     return "Demo data ready"
-
-
-def create_sync_token():
-    """New key for the till's web server, as key:secret. Replaces any earlier one."""
-    import frappe
-
-    user = frappe.get_doc("User", SYNC_USER)
-    secret = frappe.generate_hash(length=32)
-    user.api_key = user.api_key or frappe.generate_hash(length=15)
-    user.api_secret = secret
-    user.save(ignore_permissions=True)
-    frappe.db.commit()
-    return f"{user.api_key}:{secret}"

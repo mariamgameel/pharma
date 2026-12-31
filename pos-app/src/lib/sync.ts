@@ -9,6 +9,8 @@ export interface SyncConfig {
   /** This till's stock location, once the back office has told us. */
   warehouse?: string;
   apiToken?: string;
+  /** Shows the back office which till this is. */
+  deviceKey?: string;
   company: string;
   posProfile: string;
 }
@@ -22,9 +24,13 @@ export function setTillSession(session: string | undefined) {
 function requestHeaders(config: SyncConfig): Record<string, string> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (config.apiToken) headers["Authorization"] = `token ${config.apiToken}`;
+  if (config.deviceKey) headers["X-Till-Device"] = config.deviceKey;
   if (tillSession) headers["X-Till-Session"] = tillSession;
   return headers;
 }
+
+/** Sent to the window when the back office no longer accepts this till's key. */
+export const TILL_DISCONNECTED = "till-disconnected";
 
 /** Why the back office refused a sale, or undefined when it simply was not reachable. */
 async function readRejection(resp: Response): Promise<string | undefined> {
@@ -37,6 +43,7 @@ async function readRejection(resp: Response): Promise<string | undefined> {
     // No readable message; fall back to the error type.
   }
   const raw = String(message || body?.exception || body?.exc_type || `HTTP ${resp.status}`);
+  if (resp.status === 403 && raw.includes("This till is not connected")) globalThis.dispatchEvent?.(new Event(TILL_DISCONNECTED));
   return raw.replace(/<[^>]+>/g, "").replace(/^[\w.]+(Error|Exception):\s*/, "").slice(0, 200);
 }
 

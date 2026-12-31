@@ -1,11 +1,26 @@
+# Tills in one shop share an internet address, so PIN tries are counted per till. An invented till key gains nothing:
+# the back office refuses it before it looks at the PIN.
+map $http_x_till_device $pin_caller {
+    ""      $binary_remote_addr;
+    default $http_x_till_device;
+}
+
 limit_req_zone $binary_remote_addr zone=till_api:10m rate=30r/s;
-limit_req_zone $binary_remote_addr zone=pin_auth:10m rate=5r/m;
+limit_req_zone $pin_caller zone=pin_auth:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=pairing:10m rate=5r/m;
 limit_req_zone $binary_remote_addr zone=storefront_api:10m rate=10r/s;
 limit_req_status 429;
 
-# The till: for the pharmacy's own computers only. It adds the key that lets sales be posted, so never publish this port.
+# The till: for the pharmacy's own computers only. It adds the tills' shared key, which the back office accepts only together
+# with the key of a connected till (nexus_pharmacy/api/devices.py). Publish it only through the https proxy of docker-compose.online.yml.
 server {
     listen 80;
+
+    # Only a proxy on this same computer can reach this port, so the caller's address it passes on can be believed.
+    set_real_ip_from 10.0.0.0/8;
+    set_real_ip_from 172.16.0.0/12;
+    set_real_ip_from 192.168.0.0/16;
+    real_ip_header X-Forwarded-For;
     server_tokens off;
     root /usr/share/nginx/html;
     client_max_body_size 1m;
@@ -26,11 +41,35 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
+    # The desktop app's installer and updates, from the desktop-updates folder. The app itself checks their signature.
+    location /desktop/ {
+        limit_except GET { deny all; }
+        try_files $uri =404;
+    }
+
     # PIN check endpoint with strict brute-force rate limit.
     location = /erp/api/method/nexus_pharmacy.api.security.check_till_pin {
         limit_except POST { deny all; }
         limit_req zone=pin_auth burst=10 nodelay;
+        limit_req zone=till_api burst=60 nodelay;
         client_max_body_size 128k;
+        resolver 127.0.0.11 valid=10s;
+        set $erp http://erpnext-bench:8000;
+        rewrite ^/erp(/.*)$ $1 break;
+        proxy_pass $erp;
+        proxy_set_header Host pharmacy.local;
+        proxy_set_header Authorization "token ${ERP_SYNC_TOKEN}";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-For $remote_addr; # replaces whatever the caller claims to be
+        proxy_hide_header Set-Cookie;
+        proxy_read_timeout 30s;
+    }
+
+    # Connecting a new till with a code from the back office.
+    location = /erp/api/method/nexus_pharmacy.api.devices.pair_till {
+        limit_except POST { deny all; }
+        limit_req zone=pairing burst=10 nodelay;
+        client_max_body_size 8k;
         resolver 127.0.0.11 valid=10s;
         set $erp http://erpnext-bench:8000;
         rewrite ^/erp(/.*)$ $1 break;

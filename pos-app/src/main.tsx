@@ -11,6 +11,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import App from "./App";
 import { CustomerDisplayView } from "./components/CustomerDisplayView";
 import { CustomerStorefrontView } from "./components/CustomerStorefrontView";
+import { TillGate } from "./components/TillGate";
 import "./styles.css";
 
 const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -19,7 +20,7 @@ const isShopWindow = params?.get("shop") === "1";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    {isCfdWindow ? <CustomerDisplayView /> : isShopWindow ? <CustomerStorefrontView /> : <App />}
+    {isCfdWindow ? <CustomerDisplayView /> : isShopWindow ? <CustomerStorefrontView /> : <TillGate><App /></TillGate>}
   </React.StrictMode>
 );
 

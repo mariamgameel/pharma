@@ -1,0 +1,1205 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Nexus PharmaOS - Saudi Arabia Compliance Service",
+  "version": "0.3.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/saudi/status": {
+   "get": {
+    "summary": "Status",
+    "operationId": "status_api_v1_saudi_status_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/zatca/invoices/submit": {
+   "post": {
+    "summary": "Submit Zatca Invoice",
+    "operationId": "submit_zatca_invoice_api_v1_zatca_invoices_submit_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ZatcaInvoiceRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/rsd/events": {
+   "post": {
+    "summary": "Submit Rsd Event",
+    "operationId": "submit_rsd_event_api_v1_rsd_events_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RsdEventRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sfda/rsd/events": {
+   "post": {
+    "summary": "Submit Rsd Event",
+    "operationId": "submit_rsd_event_api_v1_sfda_rsd_events_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RsdEventRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sfda/shortage-notices": {
+   "post": {
+    "summary": "Record Shortage Notice",
+    "operationId": "record_shortage_notice_api_v1_sfda_shortage_notices_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShortageNoticeRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "List Shortage Notices",
+    "description": "List recorded SFDA 6-month supply shortage notices (CMP-SA-03).",
+    "operationId": "list_shortage_notices_api_v1_sfda_shortage_notices_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/nphies/eligibility": {
+   "post": {
+    "summary": "Nphies Eligibility",
+    "operationId": "nphies_eligibility_api_v1_nphies_eligibility_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NphiesEligibilityPayload"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/zatca/onboarding/csr": {
+   "post": {
+    "summary": "Zatca Generate Csr",
+    "operationId": "zatca_generate_csr_api_v1_zatca_onboarding_csr_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ZatcaCsrRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/zatca/onboarding/csid": {
+   "post": {
+    "summary": "Zatca Issue Csid",
+    "operationId": "zatca_issue_csid_api_v1_zatca_onboarding_csid_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ZatcaCsidRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/nphies/reconcile": {
+   "post": {
+    "summary": "Nphies Reconcile",
+    "operationId": "nphies_reconcile_api_v1_nphies_reconcile_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NphiesReconcilePayload"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/nphies/claims": {
+   "post": {
+    "summary": "Nphies Claim",
+    "operationId": "nphies_claim_api_v1_nphies_claims_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NphiesClaimPayload"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/nphies/claims/{claim_id}/status": {
+   "get": {
+    "summary": "Nphies Claim Status",
+    "description": "What is known here about a claim (INS-03, CMP-SA-04).",
+    "operationId": "nphies_claim_status_api_v1_nphies_claims__claim_id__status_get",
+    "parameters": [
+     {
+      "name": "claim_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Claim Id"
+      }
+     },
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sfda/rsd/reconciliation": {
+   "get": {
+    "summary": "Sfda Rsd Reconciliation",
+    "description": "SFDA RSD events recorded here (CMP-SA-02). Nothing is compared with SFDA in test mode.",
+    "operationId": "sfda_rsd_reconciliation_api_v1_sfda_rsd_reconciliation_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "NphiesClaimPayload": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "provider_license": {
+      "type": "string",
+      "title": "Provider License"
+     },
+     "insurer_id": {
+      "type": "string",
+      "title": "Insurer Id"
+     },
+     "patient_national_id": {
+      "type": "string",
+      "title": "Patient National Id"
+     },
+     "member_card_no": {
+      "type": "string",
+      "title": "Member Card No"
+     },
+     "claim_use": {
+      "type": "string",
+      "enum": [
+       "claim",
+       "preauthorization"
+      ],
+      "title": "Claim Use",
+      "default": "claim"
+     },
+     "claim_ref": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 140
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Claim Ref"
+     },
+     "prescription_ref": {
+      "type": "string",
+      "title": "Prescription Ref",
+      "default": ""
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "provider_license",
+     "insurer_id",
+     "patient_national_id",
+     "member_card_no"
+    ],
+    "title": "NphiesClaimPayload"
+   },
+   "NphiesEligibilityPayload": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "provider_license": {
+      "type": "string",
+      "title": "Provider License"
+     },
+     "insurer_id": {
+      "type": "string",
+      "title": "Insurer Id"
+     },
+     "patient_national_id": {
+      "type": "string",
+      "title": "Patient National Id"
+     },
+     "member_card_no": {
+      "type": "string",
+      "title": "Member Card No"
+     },
+     "policy_number": {
+      "type": "string",
+      "title": "Policy Number"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "provider_license",
+     "insurer_id",
+     "patient_national_id",
+     "member_card_no",
+     "policy_number"
+    ],
+    "title": "NphiesEligibilityPayload"
+   },
+   "NphiesReconcilePayload": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "provider_license": {
+      "type": "string",
+      "title": "Provider License"
+     },
+     "insurer_id": {
+      "type": "string",
+      "title": "Insurer Id"
+     },
+     "payment_reference": {
+      "type": "string",
+      "title": "Payment Reference"
+     },
+     "claim_payments": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Claim Payments"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "provider_license",
+     "insurer_id",
+     "payment_reference"
+    ],
+    "title": "NphiesReconcilePayload"
+   },
+   "RsdEventRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "event_type": {
+      "type": "string",
+      "title": "Event Type"
+     },
+     "pharmacy_gln": {
+      "type": "string",
+      "title": "Pharmacy Gln",
+      "default": ""
+     },
+     "packs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Packs"
+     },
+     "prescription_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prescription Id"
+     },
+     "counterparty_gln": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counterparty Gln"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "event_type",
+     "packs"
+    ],
+    "title": "RsdEventRequest"
+   },
+   "ShortageNoticeRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "item_code": {
+      "type": "string",
+      "title": "Item Code"
+     },
+     "sfda_code": {
+      "type": "string",
+      "title": "Sfda Code"
+     },
+     "expected_interruption_date": {
+      "type": "string",
+      "title": "Expected Interruption Date"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "item_code",
+     "sfda_code",
+     "expected_interruption_date",
+     "reason"
+    ],
+    "title": "ShortageNoticeRequest"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "ZatcaCsidRequest": {
+    "properties": {
+     "csr_base64": {
+      "type": "string",
+      "title": "Csr Base64"
+     },
+     "otp": {
+      "type": "string",
+      "title": "Otp",
+      "default": ""
+     },
+     "stage": {
+      "type": "string",
+      "title": "Stage",
+      "default": "compliance"
+     }
+    },
+    "type": "object",
+    "required": [
+     "csr_base64"
+    ],
+    "title": "ZatcaCsidRequest"
+   },
+   "ZatcaCsrRequest": {
+    "properties": {
+     "org_name": {
+      "type": "string",
+      "title": "Org Name"
+     },
+     "vat_no": {
+      "type": "string",
+      "title": "Vat No"
+     },
+     "branch_name": {
+      "type": "string",
+      "title": "Branch Name"
+     },
+     "serial_number": {
+      "type": "string",
+      "title": "Serial Number"
+     },
+     "environment": {
+      "type": "string",
+      "title": "Environment",
+      "default": "sandbox"
+     }
+    },
+    "type": "object",
+    "required": [
+     "org_name",
+     "vat_no",
+     "branch_name",
+     "serial_number"
+    ],
+    "title": "ZatcaCsrRequest"
+   },
+   "ZatcaInvoiceRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Invoice Number"
+     },
+     "branch_code": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Branch Code",
+      "default": "KSA-RIYADH-01"
+     },
+     "issued_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued At"
+     },
+     "is_b2b": {
+      "type": "boolean",
+      "title": "Is B2B",
+      "default": false
+     },
+     "is_credit_note": {
+      "type": "boolean",
+      "title": "Is Credit Note",
+      "default": false
+     },
+     "original_invoice": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Original Invoice",
+      "default": ""
+     },
+     "seller_name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Seller Name"
+     },
+     "seller_vat_no": {
+      "type": "string",
+      "maxLength": 20,
+      "title": "Seller Vat No",
+      "default": ""
+     },
+     "buyer_name": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Buyer Name",
+      "default": "Walk-in Patient"
+     },
+     "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "default": "SAR"
+     },
+     "net_total": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "minimum": 0.0,
+      "title": "Net Total"
+     },
+     "vat_total": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "minimum": 0.0,
+      "title": "Vat Total",
+      "default": 0.0
+     },
+     "grand_total": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "minimum": 0.0,
+      "title": "Grand Total"
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 2000,
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "invoice_number",
+     "seller_name",
+     "net_total",
+     "grand_total"
+    ],
+    "title": "ZatcaInvoiceRequest"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8020",
+   "description": "Local Docker"
+  }
+ ]
+}

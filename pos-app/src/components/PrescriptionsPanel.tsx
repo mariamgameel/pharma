@@ -367,6 +367,8 @@ export function PrescriptionsPanel({
                             if (!w) return;
                             w.document.write(html);
                             w.document.close();
+                            w.focus();
+                            w.print();
                           }}
                         >
                           <Printer size={14} />

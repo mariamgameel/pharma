@@ -1,0 +1,672 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Nexus PharmaOS - Egypt ETA e-Receipt Service",
+  "version": "0.4.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eta/status": {
+   "get": {
+    "summary": "Eta Status",
+    "operationId": "eta_status_api_v1_eta_status_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 140,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eta/receipts/submit": {
+   "post": {
+    "summary": "Submit Receipt",
+    "description": "Report one receipt. Safe to call again: a receipt already taken in is never sent twice.",
+    "operationId": "submit_receipt_api_v1_eta_receipts_submit_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReceiptSubmissionRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eta/invoices/submit": {
+   "post": {
+    "summary": "Submit B2B Einvoice",
+    "description": "Build and submit an Egypt ETA B2B e-Invoice v1.0 document (CMP-EG-03).",
+    "operationId": "submit_b2b_einvoice_api_v1_eta_invoices_submit_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/B2BInvoiceRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eta/receipts/check": {
+   "post": {
+    "summary": "Check Receipt",
+    "description": "ETA takes a receipt in first and validates it afterwards. This asks for the final result.",
+    "operationId": "check_receipt_api_v1_eta_receipts_check_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReceiptCheckRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eda/eptts/events": {
+   "post": {
+    "summary": "Submit Eda Eptts Event",
+    "description": "Egypt EDA EPTTS track-and-trace adapter for serialized DataMatrix packs (CMP-EG-04).",
+    "operationId": "submit_eda_eptts_event_api_v1_eda_eptts_events_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EdaEpttsEventRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eta/receipts/retry": {
+   "post": {
+    "summary": "Retry Queued Receipts",
+    "description": "Flush retry-status ETA e-Receipts within the 24-hour legal submission window (CMP-EG-01).",
+    "operationId": "retry_queued_receipts_api_v1_eta_receipts_retry_post",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 140,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "B2BInvoiceRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "document_type": {
+      "type": "string",
+      "title": "Document Type",
+      "default": "I"
+     },
+     "issued_at": {
+      "type": "string",
+      "title": "Issued At"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency",
+      "default": "EGP"
+     },
+     "issuer_rin": {
+      "type": "string",
+      "title": "Issuer Rin"
+     },
+     "issuer_name": {
+      "type": "string",
+      "title": "Issuer Name"
+     },
+     "receiver_rin": {
+      "type": "string",
+      "title": "Receiver Rin"
+     },
+     "receiver_name": {
+      "type": "string",
+      "title": "Receiver Name"
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 2000,
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "invoice_number",
+     "issued_at",
+     "issuer_rin",
+     "issuer_name",
+     "receiver_rin",
+     "receiver_name"
+    ],
+    "title": "B2BInvoiceRequest"
+   },
+   "Device": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code",
+      "default": "DEFAULT-POS"
+     },
+     "serial": {
+      "type": "string",
+      "title": "Serial",
+      "default": ""
+     },
+     "os_version": {
+      "type": "string",
+      "title": "Os Version",
+      "default": "Windows 11"
+     },
+     "client_id": {
+      "type": "string",
+      "title": "Client Id",
+      "default": ""
+     },
+     "client_secret": {
+      "type": "string",
+      "title": "Client Secret",
+      "default": ""
+     },
+     "preshared_key": {
+      "type": "string",
+      "title": "Preshared Key",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "title": "Device",
+    "description": "The till as registered with ETA. The secrets are used to sign in and never stored here."
+   },
+   "EdaEpttsEventRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "pharmacy_gln": {
+      "type": "string",
+      "title": "Pharmacy Gln"
+     },
+     "event_type": {
+      "type": "string",
+      "title": "Event Type"
+     },
+     "packs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Packs"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "pharmacy_gln",
+     "event_type"
+    ],
+    "title": "EdaEpttsEventRequest"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ReceiptCheckRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "receipt_number": {
+      "type": "string",
+      "title": "Receipt Number"
+     },
+     "device": {
+      "$ref": "#/components/schemas/Device"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "receipt_number"
+    ],
+    "title": "ReceiptCheckRequest"
+   },
+   "ReceiptSubmissionRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "receipt_number": {
+      "type": "string",
+      "title": "Receipt Number"
+     },
+     "issued_at": {
+      "type": "string",
+      "title": "Issued At"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency",
+      "default": "EGP"
+     },
+     "is_return": {
+      "type": "boolean",
+      "title": "Is Return",
+      "default": false
+     },
+     "original_uuid": {
+      "type": "string",
+      "title": "Original Uuid",
+      "default": ""
+     },
+     "original_issued_at": {
+      "type": "string",
+      "title": "Original Issued At",
+      "default": ""
+     },
+     "total_amount": {
+      "type": "number",
+      "maximum": 1000000000.0,
+      "minimum": 0.0,
+      "title": "Total Amount"
+     },
+     "payment_method": {
+      "type": "string",
+      "title": "Payment Method",
+      "default": "O"
+     },
+     "insurer": {
+      "type": "string",
+      "title": "Insurer",
+      "default": ""
+     },
+     "insurer_share": {
+      "type": "number",
+      "maximum": 1000000000.0,
+      "minimum": 0.0,
+      "title": "Insurer Share",
+      "default": 0.0
+     },
+     "buyer_name": {
+      "type": "string",
+      "title": "Buyer Name",
+      "default": ""
+     },
+     "buyer_national_id": {
+      "type": "string",
+      "title": "Buyer National Id",
+      "default": ""
+     },
+     "seller": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Seller"
+     },
+     "device": {
+      "$ref": "#/components/schemas/Device"
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 2000,
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "receipt_number",
+     "issued_at",
+     "total_amount"
+    ],
+    "title": "ReceiptSubmissionRequest"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8010",
+   "description": "Local Docker"
+  }
+ ]
+}

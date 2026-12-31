@@ -1,0 +1,6 @@
+* text=auto
+# These run inside Linux containers, where Windows line endings break them.
+*.sh text eol=lf
+*.template text eol=lf
+Caddyfile text eol=lf
+Dockerfile text eol=lf

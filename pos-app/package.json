@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "desktop:build": "tauri build",
+    "desktop:key": "node scripts/desktop-key.mjs",
+    "desktop:release": "node scripts/desktop-release.mjs"
   },
   "dependencies": {
     "@fontsource/figtree": "^6.0.0",
@@ -19,6 +22,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",

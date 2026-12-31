@@ -26,7 +26,8 @@ _api = "nexus_pharmacy.api"
 _logged = {"on_update": f"{_audit}.log_master_change", "on_trash": f"{_audit}.log_master_delete"}
 
 # A support person gets in only while an owner's consent counts.
-auth_hooks = ["nexus_pharmacy.api.integrations.check_support_access"]
+# The tills' shared account works only with the key of a connected till.
+auth_hooks = ["nexus_pharmacy.api.integrations.check_support_access", "nexus_pharmacy.api.devices.check_till_device"]
 
 doc_events = {
     "User": {

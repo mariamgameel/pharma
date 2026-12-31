@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import time
 from datetime import date, datetime, timezone
 from typing import cast
 
@@ -23,9 +24,11 @@ from nexus_pharmacy.api.security import (
     require_role,
     service_headers,
     till_approval,
+    till_device,
     validate_service_url,
 )
 
+DISPATCH_SECONDS = 200  # a scheduled job is stopped after 300, and one message may take 60
 POINT_VALUE = 0.05  # money value of one loyalty point; the till uses the same (pos-app App.tsx)
 
 
@@ -181,7 +184,7 @@ def sync_shift_close(payload_json: str | dict) -> dict:
         reference_doctype="POS Closing Entry",
         reference_name=entry.name or "",
         after_data={k: payload.get(k) for k in ("shift_id", "cashier", "opening_float", "expected_cash", "counted_cash")},
-        device_id=payload.get("pos_device") or "",
+        device_id=(till_device() or {}).get("name") or payload.get("pos_device") or "",
     )
     cash = next(r for r in rows if r["mode_of_payment"] == "Cash")
     if abs(cash["expected_amount"] - till_expected) > 0.05:
@@ -556,6 +559,8 @@ def sync_offline_sale(payload_json: str | dict) -> dict:
         except ValueError as exc:
             frappe.throw(str(exc))
 
+    # The connected till itself, whatever the sale says: the tax receipt chain is kept per device.
+    pos_device = (till_device() or {}).get("name") or payload.get("pos_device")
     customer = resolve_till_customer(payload.get("customer"), payload.get("customer_phone"))
     if points and customer == "Walk-in Customer":
         frappe.throw("Points can only be used by a registered customer.")
@@ -564,7 +569,7 @@ def sync_offline_sale(payload_json: str | dict) -> dict:
             "doctype": "POS Invoice",
             "offline_client_id": offline_id,
             "pos_profile": pos_profile,
-            "pos_device": payload.get("pos_device"),
+            "pos_device": pos_device,
             "till_cashier": str(payload.get("cashier") or "")[:140],
             "branch_warehouse": warehouse,
             "customer": customer,
@@ -593,7 +598,7 @@ def sync_offline_sale(payload_json: str | dict) -> dict:
         "type": "sale", "id": offline_id,
         "items": [[i.get(k) for k in ("item_code", "batch_no", "qty", "rate", "discount_percentage")] for i in payload.get("items", [])],
     }
-    with till_approval(payload.get("approved_by_pin_user"), payload.get("approval"), approved) as approval:
+    with till_approval(payload.get("approved_by_pin_user"), payload.get("approval"), approved, requester=payload.get("cashier")) as approval:
         try:
             doc.insert(ignore_permissions=True)
         except (frappe.UniqueValidationError, frappe.DuplicateEntryError):
@@ -620,7 +625,6 @@ def sync_offline_sale(payload_json: str | dict) -> dict:
     review("Loyalty Points Short", _settle_loyalty(doc, original, points, items, gross))
 
     # Update POS Device Registry last_sync_at
-    pos_device = payload.get("pos_device")
     if pos_device and frappe.db.exists("POS Device Registry", pos_device):
         frappe.db.set_value("POS Device Registry", pos_device, "last_sync_at", now_datetime())
 
@@ -816,17 +820,27 @@ def send_compliance_message(name: str) -> bool:
 
 
 def dispatch_pending_compliance_messages():
-    """Cron job pushing queued compliance messages oldest-first to regional microservices (Egypt/Saudi/EU)."""
+    """Cron job pushing queued compliance messages oldest-first to regional microservices (Egypt/Saudi/EU).
+
+    Every waiting message gets its turn, so ones that wait for missing details don't hold newer ones past the 24 hours.
+    """
     import frappe
 
-    for name in frappe.get_all(
+    stop_at = time.monotonic() + DISPATCH_SECONDS
+    failures: dict[str, int] = {}
+    for msg in frappe.get_all(
         "Compliance Message Queue",
         filters={"status": ["in", ["Pending", "Retry"]]},
+        fields=["name", "message_type"],
         order_by="creation asc",
-        limit=50,
-        pluck="name",
+        limit=2000,
     ):
-        send_compliance_message(name)
+        kind = msg["message_type"]
+        if failures.get(kind, 0) >= 3:
+            continue  # that service is down: leave the rest for the next run
+        if time.monotonic() > stop_at:
+            break
+        failures[kind] = 0 if send_compliance_message(msg["name"]) else failures.get(kind, 0) + 1
 
 
 def get_receipt_details(pos_profile: str, sale_ids: str | list | None = None) -> dict:

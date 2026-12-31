@@ -102,7 +102,8 @@ import { escapeHtml, receiptHtml, receiptRows } from "./lib/receipt";
 import { createQuarantineReturnSale, getReturnedQtyByLine } from "./lib/returns";
 import { cartFromPrescription, checkPrescription, doseText, findPrescription, makeLine, rxItemFor } from "./lib/prescriptions";
 import { applyLocalChanges, releaseLines, ServerCatalog, StockChange } from "./lib/serverCatalog";
-import { fetchCatalog, fetchCustomerLoyaltyBalance, fetchInsuranceContracts, fetchPrescription, fetchTillCustomers, fetchUserNotifications, markNotificationReadApi, sendPrices, sendReceiptApi, setTillSession, syncAll, SyncConfig, syncCustomerConsents, syncDeliveryOrders, syncFridgeReadings, syncReceiptDetails, syncStockChanges, voidPosInvoiceApi } from "./lib/sync";
+import { fetchCatalog, fetchCustomerLoyaltyBalance, fetchInsuranceContracts, fetchPrescription, fetchTillCustomers, fetchUserNotifications, markNotificationReadApi, sendPrices, sendReceiptApi, setTillSession, syncAll, syncCustomerConsents, syncDeliveryOrders, syncFridgeReadings, syncReceiptDetails, syncStockChanges, voidPosInvoiceApi } from "./lib/sync";
+import { ERP_CONFIG } from "./lib/tillIdentity";
 import { publishCfdState } from "./lib/cfd";
 import { arabicDigitsInHtml, showArabicDigits } from "./lib/arabicDigits";
 import { CUR, denominations, setCurrency } from "./lib/currency";
@@ -132,7 +133,8 @@ import {
   ShiftCloseReport,
 } from "./types/pharmacy";
 
-const CASHIER_MAX_DISCOUNT = 5;
+/** For someone whose own limit the back office has not sent yet. */
+const DEFAULT_MAX_DISCOUNT = 5;
 const newId = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 /** Money value of one loyalty point; the back office uses the same (api/pos.py POINT_VALUE). */
@@ -184,11 +186,6 @@ const MANAGER_TABS: ReadonlySet<string> = new Set([
 const PHI_TABS: ReadonlySet<string> = new Set(["prescriptions"]);
 /** Branch transfers (BR-02): Pharmacist or Manager via RBAC. */
 const TRANSFER_TABS: ReadonlySet<string> = new Set(["transfers"]);
-const ERP_CONFIG: SyncConfig = {
-  erpBaseUrl: import.meta.env.VITE_ERP_URL || "http://localhost:8080",
-  company: "Demo Egypt Pharmacy",
-  posProfile: "Main Branch POS",
-};
 const KIOSK_LOCK_KEY = "nexus_kiosk_locked";
 
 function getInitialKioskLock(): boolean {
@@ -706,7 +703,9 @@ export default function App() {
     setDdiAcknowledged(false);
   }, [interactionKey, activeCashier.user]);
   const needsInteractionReview = cartInteractions.length > 0 && !(ddiAcknowledged && activeCashier.can_approve);
-  const needsPinApproval = needsInteractionReview || cart.some((l) => l.discountPct > CASHIER_MAX_DISCOUNT || l.isControlled);
+  const discountLimit = activeCashier.max_discount_pct ?? DEFAULT_MAX_DISCOUNT;
+  const overDiscountLimit = cart.some((l) => l.discountPct > discountLimit);
+  const needsPinApproval = needsInteractionReview || overDiscountLimit || hasControlled;
   const oldestQueueHours = useMemo(() => getOldestQueueAgeHours(salesQueue, nowTick), [salesQueue, nowTick]);
   const queuedCount = salesQueue.filter((s) => s.syncStatus === "queued").length;
 
@@ -722,6 +721,8 @@ export default function App() {
   const staffOption = (m: StaffMember): ApproverOption => ({ name: m.user, label: staffLabel(m.user) });
   const allStaffApprovers = (staff || []).map(staffOption);
   const pharmacistApprovers = (staff || []).filter((m) => m.can_approve).map(staffOption);
+  /** For discounts and returns: nobody signs off their own, except an owner. The back office checks this too. */
+  const otherApprovers = pharmacistApprovers.filter((a) => a.name !== activeCashier.user || activeCashier.can_self_approve);
 
   async function refreshStaff() {
     const fresh = await fetchStaff(ERP_CONFIG);
@@ -765,6 +766,11 @@ export default function App() {
         return {
           ok: false,
           error: t("هذا المستخدم غير مسموح له بهذا الإجراء.", "This person isn't allowed to do this.", "Diese Person darf das nicht."),
+        };
+      case "second_person":
+        return {
+          ok: false,
+          error: t("يلزم اعتماد شخص آخر، وليس من قام بالعملية.", "Someone else has to approve this, not the person doing it.", "Eine andere Person muss dies freigeben."),
         };
       case "refused":
         return { ok: false, error: res.message };
@@ -1190,7 +1196,7 @@ export default function App() {
     const record: OfflineSaleRecord = {
       offlineClientId: saleIdRef.current,
       createdAt: new Date().toISOString(),
-      posDevice: "POS-EG-CAIRO-01",
+      posDevice: ERP_CONFIG.deviceCode,
       cashier: activeCashier.user,
       customerName: selectedCustomer?.name ?? linkedRx?.patientName ?? "Walk-in Customer",
       customerPhone: selectedCustomer?.phone ?? (linkedRx?.patientPhone || undefined),
@@ -1325,7 +1331,7 @@ export default function App() {
     const record: OfflineSaleRecord = {
       offlineClientId: newId("KIOSK-EG1"),
       createdAt: new Date().toISOString(),
-      posDevice: "KIOSK-EG-CAIRO-01",
+      posDevice: ERP_CONFIG.deviceCode,
       cashier: "self.checkout@pharmacy.eg",
       customerName: "Kiosk Shopper",
       isReturn: false,
@@ -1622,13 +1628,6 @@ export default function App() {
     setReturnTarget(sale);
   }
 
-  function returnRequiresSupervisorPin(target: OfflineSaleRecord, refundMethod: PaymentSplit["method"]): boolean {
-    if (activeCashier.role === "cashier") return true;
-    const origNonIns = target.payments.filter((p) => p.method !== "Insurance Share");
-    const origHadCash = origNonIns.some((p) => p.method === "Cash" && p.amount > 0);
-    return refundMethod === "Cash" && !origHadCash;
-  }
-
   async function processQuarantineReturn() {
     if (!returnTarget || savingRef.current) return;
     setReturnModalError(null);
@@ -1665,15 +1664,14 @@ export default function App() {
     const refundMethod = exchanging ? "Cash" : returnRefundMethod;
     // The refund leaves this till, even when the item was bought at the kiosk.
     const ret = createQuarantineReturnSale(
-      { ...returnTarget, posDevice: "POS-EG-CAIRO-01" },
+      { ...returnTarget, posDevice: ERP_CONFIG.deviceCode },
       selectedIds,
       returnReason,
       refundMethod,
       activeCashier.user,
       qtyMap
     );
-    if (returnRequiresSupervisorPin(returnTarget, refundMethod)) setPendingReturn(ret);
-    else await saveReturn(ret);
+    setPendingReturn(ret); // the back office takes no return without someone's approval
   }
 
   async function saveReturn(ret: OfflineSaleRecord) {
@@ -1754,7 +1752,7 @@ export default function App() {
     return printReceipt({
       offlineClientId: "TEST",
       createdAt: new Date().toISOString(),
-      posDevice: "POS-EG-CAIRO-01",
+      posDevice: ERP_CONFIG.deviceCode,
       cashier: activeCashier.user,
       customerName: "تجربة طباعة / Print test",
       isReturn: false,
@@ -2044,7 +2042,7 @@ export default function App() {
     const method = order.paidOnline ? "Card" : chosenMethod;
     try {
       const existing = (await listOfflineSales()).find((s) => s.offlineClientId === deliverySaleId(order));
-      const sale = existing || deliverySale(order, catalog, deliverySettings.fee_vat_rate, method, activeCashier.user, "POS-EG-CAIRO-01");
+      const sale = existing || deliverySale(order, catalog, deliverySettings.fee_vat_rate, method, activeCashier.user, ERP_CONFIG.deviceCode);
       if (sale.lines.filter((l) => l.batchNo).length !== order.items.length)
         return t("صنف في هذا الطلب لم يعد متاحاً. حدّث الأصناف ثم أعد المحاولة.", "An item on this order is no longer in the catalog. Refresh the items and try again.", "Ein Artikel ist nicht mehr im Katalog. Bitte aktualisieren.");
       if (!existing) {
@@ -2149,7 +2147,7 @@ export default function App() {
 
   const countedCash = denominations().reduce((sum, d) => sum + d * (denoms[d] || 0), 0);
   const currentShiftSales = salesQueue.filter(
-    (s) => s.createdAt >= currentShiftOpenedAt && !s.posDevice.startsWith("KIOSK")
+    (s) => s.createdAt >= currentShiftOpenedAt && !s.offlineClientId.startsWith("KIOSK")
   );
   const cashSalesCurrentShift = currentShiftSales.reduce(
     (sum, s) => sum + s.payments.filter((p) => p.method === "Cash").reduce((ps, p) => ps + p.amount, 0),
@@ -3515,14 +3513,14 @@ export default function App() {
                 </div>
               )}
 
-              {needsPinApproval && (hasControlled || cart.some((l) => l.discountPct > CASHIER_MAX_DISCOUNT)) && (
+              {needsPinApproval && (hasControlled || overDiscountLimit) && (
                 <div className="banner banner-clinical">
                   <span className="banner-content">
                     <Lock size={16} />
                     <span>
                       {hasControlled
                         ? t("يلزم رقم روشتة وموافقة صيدلي بالـ PIN.", "Prescription ref and pharmacist PIN required.", "Rezeptnummer und Apotheker-PIN erforderlich.")
-                        : t(`الخصم يتجاوز حد الكاشير (${CASHIER_MAX_DISCOUNT}%). يلزم PIN المدير.`, `Discount exceeds ${CASHIER_MAX_DISCOUNT}% limit. Manager PIN required.`, `Rabatt über ${CASHIER_MAX_DISCOUNT}% Limit. Manager-PIN erforderlich.`)}
+                        : t(`الخصم يتجاوز حد الكاشير (${discountLimit}%). يلزم PIN المدير.`, `Discount exceeds ${discountLimit}% limit. Manager PIN required.`, `Rabatt über ${discountLimit}% Limit. Manager-PIN erforderlich.`)}
                     </span>
                   </span>
                 </div>
@@ -3916,9 +3914,9 @@ export default function App() {
               ? t("صرف دواء جدول يتطلب موافقة صيدلي", "Dispensing controlled drug requires pharmacist approval", "Abgabe von BTM erfordert Apotheker-Freigabe")
               : needsInteractionReview
               ? t("راجع التداخل الدوائي في هذه السلة", "Review the drug interaction in this cart", "Wechselwirkung in diesem Warenkorb prüfen")
-              : t(`خصم أعلى من حد الكاشير (${CASHIER_MAX_DISCOUNT}%)`, `Discount above your ${CASHIER_MAX_DISCOUNT}% limit`, `Rabatt über Ihrem ${CASHIER_MAX_DISCOUNT}% Limit`)
+              : t(`خصم أعلى من حد الكاشير (${discountLimit}%)`, `Discount above your ${discountLimit}% limit`, `Rabatt über Ihrem ${discountLimit}% Limit`)
           }
-          approvers={pharmacistApprovers}
+          approvers={overDiscountLimit ? otherApprovers : pharmacistApprovers}
           onVerify={async (approverName, pin) => {
             const res = await verifyApproverPin(approverName, pin, "approve", saleDetails(saleIdRef.current, cart));
             if (!res.ok || !res.approval) return { ok: false, error: res.error };
@@ -4250,7 +4248,7 @@ export default function App() {
                   `Return for ${returnTarget.serverInvoice || returnTarget.offlineClientId} (${returnRefundMethod})`,
                   `Retoure für ${returnTarget.serverInvoice || returnTarget.offlineClientId} (${returnRefundMethod})`
                 )}
-                approvers={pharmacistApprovers}
+                approvers={otherApprovers}
                 onClose={() => setPendingReturn(null)}
                 onVerify={async (approver, pin) => {
                   const res = await verifyApproverPin(approver, pin, "approve", saleDetails(pendingReturn.offlineClientId, pendingReturn.lines));

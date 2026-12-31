@@ -1,0 +1,269 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Public API (other systems)",
+  "version": "1",
+  "description": "Read items, stock, orders and sales. An owner makes the key on the Company form in the back office."
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:5174",
+   "description": "Local Docker"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-Pharmacy-Key"
+   }
+  }
+ },
+ "paths": {
+  "/api/v1/items": {
+   "post": {
+    "tags": [
+     "Public API"
+    ],
+    "summary": "List items",
+    "description": "The key must be allowed to read this kind of data.",
+    "operationId": "integrations.public_items",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "since": {
+          "type": "string"
+         },
+         "page": {
+          "type": "integer",
+          "default": 1
+         },
+         "page_size": {
+          "type": "integer",
+          "default": 100
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The answer is in `message`.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not signed in, not allowed, or the till is not connected."
+     },
+     "417": {
+      "description": "Refused. The reason is in `_server_messages`."
+     }
+    },
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/v1/stock": {
+   "post": {
+    "tags": [
+     "Public API"
+    ],
+    "summary": "List stock",
+    "description": "The key must be allowed to read this kind of data.",
+    "operationId": "integrations.public_stock",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "since": {
+          "type": "string"
+         },
+         "page": {
+          "type": "integer",
+          "default": 1
+         },
+         "page_size": {
+          "type": "integer",
+          "default": 100
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The answer is in `message`.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not signed in, not allowed, or the till is not connected."
+     },
+     "417": {
+      "description": "Refused. The reason is in `_server_messages`."
+     }
+    },
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/v1/orders": {
+   "post": {
+    "tags": [
+     "Public API"
+    ],
+    "summary": "List orders",
+    "description": "The key must be allowed to read this kind of data.",
+    "operationId": "integrations.public_orders",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "since": {
+          "type": "string"
+         },
+         "page": {
+          "type": "integer",
+          "default": 1
+         },
+         "page_size": {
+          "type": "integer",
+          "default": 100
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The answer is in `message`.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not signed in, not allowed, or the till is not connected."
+     },
+     "417": {
+      "description": "Refused. The reason is in `_server_messages`."
+     }
+    },
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/v1/sales": {
+   "post": {
+    "tags": [
+     "Public API"
+    ],
+    "summary": "List sales",
+    "description": "The key must be allowed to read this kind of data.",
+    "operationId": "integrations.public_sales",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "since": {
+          "type": "string"
+         },
+         "page": {
+          "type": "integer",
+          "default": 1
+         },
+         "page_size": {
+          "type": "integer",
+          "default": 100
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The answer is in `message`.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not signed in, not allowed, or the till is not connected."
+     },
+     "417": {
+      "description": "Refused. The reason is in `_server_messages`."
+     }
+    },
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  }
+ }
+}

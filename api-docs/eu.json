@@ -1,0 +1,814 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Nexus PharmaOS - EU/Germany Compliance Service",
+  "version": "0.4.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/status": {
+   "get": {
+    "summary": "Status",
+    "operationId": "status_api_v1_eu_status_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/fmd/decommission": {
+   "post": {
+    "summary": "Fmd Decommission",
+    "operationId": "fmd_decommission_api_v1_eu_fmd_decommission_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FmdDecommissionRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/fmd/flush-offline": {
+   "post": {
+    "summary": "Fmd Flush Offline",
+    "operationId": "fmd_flush_offline_api_v1_eu_fmd_flush_offline_post",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Tenant Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/tse/sign": {
+   "post": {
+    "summary": "Tse Sign",
+    "operationId": "tse_sign_api_v1_eu_tse_sign_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TseSignRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/zugferd/generate": {
+   "post": {
+    "summary": "Zugferd Generate",
+    "operationId": "zugferd_generate_api_v1_eu_zugferd_generate_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/XRechnungRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/xrechnung/generate": {
+   "post": {
+    "summary": "Xrechnung Generate",
+    "operationId": "xrechnung_generate_api_v1_eu_xrechnung_generate_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/XRechnungRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/xrechnung/parse": {
+   "post": {
+    "summary": "Xrechnung Parse",
+    "operationId": "xrechnung_parse_api_v1_eu_xrechnung_parse_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/XmlDocument"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/zugferd/parse": {
+   "post": {
+    "summary": "Zugferd Parse",
+    "description": "Parse an incoming ZUGFeRD EN 16931 CII XML or embedded PDF/A-3 payload (CMP-EU-02).",
+    "operationId": "zugferd_parse_api_v1_eu_zugferd_parse_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/XmlDocument"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/eu/datev/export": {
+   "post": {
+    "summary": "Datev Export",
+    "operationId": "datev_export_api_v1_eu_datev_export_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DatevRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "DatevRequest": {
+    "properties": {
+     "entries": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 50000,
+      "title": "Entries"
+     }
+    },
+    "type": "object",
+    "title": "DatevRequest"
+   },
+   "FmdDecommissionRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "transaction_ref": {
+      "type": "string",
+      "maxLength": 140,
+      "title": "Transaction Ref",
+      "default": ""
+     },
+     "gtin": {
+      "type": "string",
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "Gtin"
+     },
+     "serial_no": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Serial No"
+     },
+     "batch_no": {
+      "type": "string",
+      "maxLength": 40,
+      "title": "Batch No"
+     },
+     "expiry_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Expiry Date"
+     },
+     "repository_online": {
+      "type": "boolean",
+      "title": "Repository Online",
+      "default": true
+     },
+     "tamper_seal_broken": {
+      "type": "boolean",
+      "title": "Tamper Seal Broken",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "gtin",
+     "serial_no",
+     "batch_no",
+     "expiry_date"
+    ],
+    "title": "FmdDecommissionRequest"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "TseSignRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "transaction_ref": {
+      "type": "string",
+      "maxLength": 140,
+      "title": "Transaction Ref",
+      "default": ""
+     },
+     "tse_serial_number": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[^|^]+$",
+      "title": "Tse Serial Number",
+      "default": "TSE-DE-BERLIN-01"
+     },
+     "gross_19_eur": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Gross 19 Eur",
+      "default": 0.0
+     },
+     "gross_7_eur": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Gross 7 Eur",
+      "default": 0.0
+     },
+     "gross_0_eur": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Gross 0 Eur",
+      "default": 0.0
+     },
+     "cash_eur": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Cash Eur",
+      "default": 0.0
+     },
+     "non_cash_eur": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Non Cash Eur",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id"
+    ],
+    "title": "TseSignRequest"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "XRechnungRequest": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "invoice_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._/\\-]{0,99}$",
+      "title": "Invoice Id"
+     },
+     "issue_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Issue Date"
+     },
+     "seller_name": {
+      "type": "string",
+      "title": "Seller Name"
+     },
+     "seller_vat_id": {
+      "type": "string",
+      "title": "Seller Vat Id"
+     },
+     "buyer_name": {
+      "type": "string",
+      "title": "Buyer Name"
+     },
+     "buyer_leitweg_id": {
+      "type": "string",
+      "title": "Buyer Leitweg Id"
+     },
+     "net_total": {
+      "type": "number",
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Net Total"
+     },
+     "vat_rate_pct": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Vat Rate Pct",
+      "default": 19.0
+     },
+     "iban": {
+      "type": "string",
+      "maxLength": 34,
+      "title": "Iban",
+      "default": ""
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "maxItems": 2000,
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id",
+     "invoice_id",
+     "issue_date",
+     "seller_name",
+     "seller_vat_id",
+     "buyer_name",
+     "buyer_leitweg_id",
+     "net_total"
+    ],
+    "title": "XRechnungRequest"
+   },
+   "XmlDocument": {
+    "properties": {
+     "tenant_id": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Tenant Id"
+     },
+     "xml": {
+      "type": "string",
+      "maxLength": 5000000,
+      "title": "Xml",
+      "default": ""
+     },
+     "pdf_base64": {
+      "type": "string",
+      "maxLength": 15000000,
+      "title": "Pdf Base64",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "tenant_id"
+    ],
+    "title": "XmlDocument"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8040",
+   "description": "Local Docker"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Caddy gets and renews the certificates by itself. The back office is left out on purpose: reach it through SSH (HOSTING.md).
+{$SHOP_DOMAIN} {
+	reverse_proxy pos-app:8081
+}
+
+# Only computers connected with a code from the back office can do anything here.
+{$TILL_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy pos-app:80
+}

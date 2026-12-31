@@ -37,8 +37,8 @@ function openDb(): Promise<IDBDatabase> {
 
 const idField = { [STORE_SALES]: "offlineClientId", [STORE_HELD]: "id", [STORE_RX]: "id", [STORE_KV]: "key" } as const;
 type Store = keyof typeof idField;
-/** Small lists that name customers or patients. The other entries of this store hold no personal data. */
-const PRIVATE_KEYS: ReadonlySet<string> = new Set(["customers", "delivery_orders", "queued_consents"]);
+/** Small lists that name customers or patients, and this till's key. The other entries of this store hold nothing private. */
+const PRIVATE_KEYS: ReadonlySet<string> = new Set(["customers", "delivery_orders", "queued_consents", "till_identity"]);
 const DATA_KEY = "data_key";
 
 type Row = Record<string, any> & { sealed?: Sealed };

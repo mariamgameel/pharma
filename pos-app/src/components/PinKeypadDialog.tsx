@@ -47,6 +47,8 @@ export function PinKeypadDialog({
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      // Someone is typing a connection code on top of this dialog.
+      if (e.target instanceof HTMLElement && e.target.closest("[data-own-keys]")) return;
       if (checkingRef.current) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -132,6 +134,12 @@ export function PinKeypadDialog({
         {detailLine && (
           <div className="banner banner-warning" role="status">
             <span>{detailLine}</span>
+          </div>
+        )}
+
+        {approvers.length === 0 && (
+          <div className="banner banner-warning" role="status">
+            <span>{t("يلزم صيدلي أو مدير آخر لاعتماد هذا.", "Another pharmacist or manager has to approve this.", "Ein anderer Apotheker oder die Leitung muss dies freigeben.")}</span>
           </div>
         )}
 

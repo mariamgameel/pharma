@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import json
 import math
+import os
 import re
 import secrets
 import time
@@ -88,7 +89,8 @@ def _limit(what: str, limit: int, seconds: int, *keys: str) -> None:
 def _shop_company(company: str | None) -> str:
     import frappe
 
-    name = str(company or frappe.defaults.get_global_default("company") or "")
+    # SHOP_COMPANY in .env says whose shop this is when the site holds more than one company.
+    name = str(os.getenv("SHOP_COMPANY", "").strip() or company or frappe.defaults.get_global_default("company") or "")
     if not name or not frappe.db.exists("Company", name):
         frappe.throw("This shop was not found.")
     return name

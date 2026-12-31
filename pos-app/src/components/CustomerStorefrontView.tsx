@@ -14,10 +14,11 @@ interface StorefrontItem {
   price: number;
 }
 
+// The back office knows whose shop this is (SHOP_COMPANY in .env), so no name is built in here.
 const DEFAULT_CFG: SyncConfig = {
   erpBaseUrl: import.meta.env.VITE_ERP_URL || "http://localhost:8080",
-  company: "Demo Egypt Pharmacy",
-  posProfile: "Main Branch POS",
+  company: "",
+  posProfile: "",
 };
 
 const MAX_RX_FILE_BYTES = 5 * 1024 * 1024;
